@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รอยัล ออร์คิด พลัส — สิทธิประโยชน์และสัมภาระ 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple:    #4B2882;
+  --purple-d:  #321858;
+  --purple-l:  #6B44A8;
+  --purple-xl: #EDE6F8;
+  --gold:      #C8922A;
+  --gold-d:    #9A6E1A;
+  --gold-l:    #E8B84B;
+  --gold-xl:   #FDF3DC;
+  --magenta:   #A8174A;
+  --magenta-l: #C83468;
+  --magenta-xl:#FCEDF3;
+  --silver:    #8A9BAE;
+  --silver-l:  #B0C0CC;
+  --silver-xl: #EEF2F5;
+  --dark:      #1A1018;
+  --mid:       #2D1F3D;
+  --body:      #F5F2EF;
+  --card:      #FFFFFF;
+  --text:      #1A1018;
+  --text2:     #4A3558;
+  --text3:     #8B7A9A;
+  --border:    rgba(75,40,130,0.10);
+  --shadow:    0 4px 24px rgba(75,40,130,0.10);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--body); color: var(--text); font-family: 'Prompt', sans-serif; overflow-x: hidden; }
+
+/* ════ HERO ════ */
+.hero{
+  background:linear-gradient(135deg,#1A1018 0%,#2D1F3D 50%,#4B2882 100%);
+  position:relative;overflow:hidden;min-height:100vh;
+  display:flex;flex-direction:column;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 90% 40%,rgba(200,146,42,.20),transparent 65%),
+             radial-gradient(ellipse 40% 50% at 5%  90%,rgba(168,23,74,.12),transparent 60%);
+}
+
+.nav{
+  position:relative;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 52px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-brand{display:flex;align-items:center;gap:14px}
+.nav-gem{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;box-shadow:0 4px 18px rgba(200,146,42,.45);
+  font-weight:700;color:var(--dark);font-family:'Playfair Display',serif;
+}
+.nav-title{font-family:'Prompt',sans-serif;font-size:18px;color:#fff;font-weight:500;}
+.nav-sub{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1px;font-family:'JetBrains Mono',monospace}
+.nav-pills{display:flex;gap:6px; flex-wrap:wrap;}
+.npill{
+  padding:6px 16px;border-radius:20px;font-size:12px;font-weight:500;
+  border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.7);background:rgba(255,255,255,.05);
+  cursor:pointer;transition:all .2s;font-family:'Prompt',sans-serif;
+}
+.npill:hover, .npill.active{background:var(--gold);border-color:var(--gold);color:var(--dark);font-weight:500}
+
+.hero-body{
+  flex:1;position:relative;z-index:10;
+  display:flex;align-items:center;
+  padding:60px 52px 80px;gap:60px;
+}
+.hero-left{flex:1}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(200,146,42,.14);border:1px solid rgba(200,146,42,.35);
+  padding:6px 16px;border-radius:20px;
+  font-size:11px;color:var(--gold);margin-bottom:24px;font-family:'Prompt',sans-serif;
+}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(40px,6vw,84px);font-weight:600;line-height:1.1;
+  color:#fff;margin-bottom:8px;
+}
+.hero-h2{
+  font-family:'Prompt',sans-serif;
+  font-size:clamp(18px,2.5vw,26px);font-weight:300;
+  color:rgba(255,255,255,.7);margin-bottom:36px;
+}
+.hero-desc{
+  font-size:15px;color:rgba(255,255,255,.7);line-height:1.6;
+  max-width:500px;margin-bottom:40px;font-weight:300;
+}
+.hero-kpis{display:flex;gap:36px;margin-bottom:44px}
+.hkpi{border-left:2px solid var(--gold);padding-left:16px}
+.hkpi-v{font-family:'Playfair Display',serif;font-size:38px;color:#fff;line-height:1}
+.hkpi-l{font-size:11px;color:rgba(255,255,255,.5);margin-top:4px}
+.hero-btns{display:flex;gap:12px; flex-wrap:wrap;}
+.btn-gold{
+  padding:13px 30px;border-radius:4px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:var(--dark);font-weight:600;font-size:14px;
+  border:none;cursor:pointer;box-shadow:0 4px 18px rgba(200,146,42,.4);transition:all .25s;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,146,42,.5)}
+.btn-outline{
+  padding:13px 30px;border-radius:4px;background:transparent;
+  color:rgba(255,255,255,.8);font-size:14px;font-weight:500;
+  border:1px solid rgba(255,255,255,.3);cursor:pointer;transition:all .25s;
+}
+.btn-outline:hover{border-color:#fff;color:#fff}
+
+.hero-right{ display:flex;flex-direction:column;gap:12px; min-width:300px;max-width:320px; }
+.tier-preview{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:14px;
+  transition:all .3s;cursor:pointer;
+}
+.tier-preview:hover{background:rgba(255,255,255,.13);transform:translateX(4px)}
+.tp-gem{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.tp-name{font-size:15px;font-weight:500;color:#fff; font-family:'Playfair Display',serif;}
+.tp-miles{font-size:11px;color:rgba(255,255,255,.6); margin-top:2px}
+.tp-arrow{margin-left:auto;color:rgba(255,255,255,.3);font-size:18px}
+
+/* ════ SECTIONS ════ */
+.section{padding:72px 52px}
+.section-alt{background:#fff}
+.sec-label{font-size:12px;letter-spacing:1px;color:var(--gold);font-weight:500;margin-bottom:8px}
+.sec-h{font-family:'Prompt',sans-serif;font-size:clamp(28px,3.5vw,36px);font-weight:600;color:var(--dark);margin-bottom:10px;line-height:1.2}
+.sec-sub{font-size:15px;color:var(--text3);max-width:600px;line-height:1.6; font-weight:300;}
+.sec-hd{margin-bottom:48px}
+
+/* ════ TIER CARDS ════ */
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.tier-card{
+  border-radius:14px;overflow:hidden;background:var(--card);
+  box-shadow:var(--shadow);transition:all .3s;cursor:pointer;position:relative;
+}
+.tier-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(75,40,130,.15)}
+.tc-header{padding:28px 26px 24px;position:relative;overflow:hidden; background:linear-gradient(135deg,var(--tc-a),var(--tc-b))}
+.tc-header-content{position:relative;z-index:2}
+.tc-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+  padding:4px 12px;border-radius:20px;font-size:11px;color:rgba(255,255,255,.9);margin-bottom:14px;
+}
+.tc-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#fff;line-height:1;margin-bottom:6px}
+.tc-miles{font-size:12px;color:rgba(255,255,255,.7);font-weight:300;}
+.tc-gem-bg{position:absolute;right:-20px;top:-20px;font-size:120px;opacity:.1;pointer-events:none;z-index:1;}
+
+.tc-body{padding:24px 26px}
+.tc-benefit{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:9px 0;border-bottom:1px solid rgba(75,40,130,.06);font-size:13px;
+}
+.tc-benefit:last-child{border-bottom:none}
+.tc-bicon{font-size:16px;flex-shrink:0;margin-top:1px}
+.tc-btext{color:var(--text2);line-height:1.5}
+.tc-btext strong{color:var(--text);font-weight:500}
+.tc-footer{
+  background:var(--tc-xl,#f8f4fe);padding:14px 26px;
+  display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);
+}
+.tc-more-btn{
+  padding:6px 16px;border-radius:4px;background:transparent;border:1px solid var(--tc-a);
+  color:var(--tc-a);font-size:13px;cursor:pointer;transition:all .2s; font-family:'Prompt';
+}
+.tc-more-btn:hover{background:var(--tc-a);color:#fff}
+.tc-total{font-size:12px;color:var(--text3)}
+.tc-total strong{color:var(--text); font-weight:500;}
+
+/* ════ BAGGAGE SECTION ════ */
+.route-tabs{display:flex;gap:6px;margin-bottom:36px;flex-wrap:wrap}
+.rtab{
+  padding:10px 24px;border-radius:8px;font-size:14px;font-weight:500;
+  border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;transition:all .2s;
+}
+.rtab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.rtab:hover:not(.active){border-color:var(--purple);color:var(--purple)}
+
+.baggage-table-wrap{border-radius:12px;overflow-x:auto;box-shadow:var(--shadow); background:var(--card);}
+.bag-table{width:100%;border-collapse:collapse;min-width:700px;}
+.bag-th-class{
+  background:var(--dark);color:#fff;padding:14px 20px;
+  font-size:13px;font-weight:500;border-right:1px solid rgba(255,255,255,.08); text-align:left;
+}
+.bag-th-tier{
+  padding:14px 16px;text-align:center;font-size:13px;font-weight:500;
+  border-right:1px solid rgba(255,255,255,.08); color:#fff;
+}
+.bag-td-class{padding:16px 20px;border-bottom:1px solid rgba(75,40,130,.07);border-right:1px solid rgba(75,40,130,.07);vertical-align:top;}
+.bag-td{padding:14px 16px;text-align:center;border-bottom:1px solid rgba(75,40,130,.07);border-right:1px solid rgba(75,40,130,.07);vertical-align:middle;}
+.bag-td:last-child{border-right:none}
+
+.class-badge{
+  display:inline-block;padding:4px 12px;border-radius:4px;
+  font-size:12px;font-weight:500; font-family:'JetBrains Mono', monospace;
+}
+.class-first{background:rgba(200,146,42,.12);color:var(--gold-d);border:1px solid rgba(200,146,42,.25)}
+.class-silk{background:rgba(75,40,130,.10);color:var(--purple);border:1px solid rgba(75,40,130,.2)}
+.class-premplus{background:rgba(168,23,74,.1);color:var(--magenta);border:1px solid rgba(168,23,74,.2)}
+.class-prem{background:rgba(45,106,143,.1);color:#1F5C80;border:1px solid rgba(45,106,143,.2)}
+.class-eco{background:rgba(107,114,128,.08);color:#374151;border:1px solid rgba(107,114,128,.15)}
+
+.normal-allow{font-size:13px;color:var(--text3);line-height:1.5}
+.normal-allow strong{font-size:13px;color:var(--text2);font-weight:600}
+.bag-pill-wrap{display:flex;flex-direction:column;gap:4px;align-items:center}
+.bag-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap;
+}
+.bp-plat{background:rgba(75,40,130,.12);color:var(--purple);border:1px solid rgba(75,40,130,.2)}
+.bp-gold{background:rgba(200,146,42,.14);color:var(--gold-d);border:1px solid rgba(200,146,42,.25)}
+.bp-silver{background:rgba(138,155,174,.15);color:#4A6070;border:1px solid rgba(138,155,174,.3)}
+.bag-note{font-size:11px;color:var(--text3);margin-top:4px}
+.luggage-vis{display:flex;justify-content:center;gap:3px;margin-bottom:6px;font-size:20px;flex-wrap:wrap}
+
+/* ════ QUALIFICATION ════ */
+.qual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.qual-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+.qual-head{padding:20px 22px;background:linear-gradient(135deg,var(--qc-a),var(--qc-b));position:relative;overflow:hidden;}
+.qual-head-label{font-size:11px;color:rgba(255,255,255,.7);margin-bottom:6px}
+.qual-head-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff}
+.qual-head-bg{position:absolute;right:-10px;top:-10px;font-size:80px;opacity:.1;}
+.qual-body{padding:20px 22px}
+.qual-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(75,40,130,.06);font-size:13px}
+.qual-row:last-child{border-bottom:none}
+.qual-key{color:var(--text3)}
+.qual-val{font-weight:500;color:var(--text);text-align:right;}
+
+/* ════ EARNING SECTION ════ */
+.earn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.earn-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+.earn-card-head{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.earn-card-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.earn-card-title{font-size:14px;font-weight:500;color:var(--text)}
+.earn-card-sub{font-size:12px;color:var(--text3)}
+.earn-table{width:100%;border-collapse:collapse}
+.earn-tr{border-bottom:1px solid rgba(75,40,130,.06)}
+.earn-tr:last-child{border-bottom:none}
+.earn-td{padding:12px 22px;font-size:13px;color:var(--text2)}
+.earn-td:last-child{text-align:right;font-weight:500;color:var(--purple)}
+
+/* ════ COMPARE TOOL ════ */
+.compare-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow-x:auto;box-shadow:var(--shadow);}
+.compare-inner { min-width: 700px; }
+.compare-head{background:linear-gradient(135deg,var(--purple-d),var(--purple));padding:16px;display:grid;grid-template-columns:200px repeat(4,1fr);align-items:center;}
+.ch-tier{text-align:center;padding:8px 12px;font-size:13px;font-weight:500;color:rgba(255,255,255,.9);}
+.ch-tier.highlight{background:rgba(200,146,42,.2);border-radius:6px;color:var(--gold-l);border:1px solid rgba(200,146,42,.35);}
+.ch-empty{color:rgba(255,255,255,.3);font-size:13px;}
+.compare-row{display:grid;grid-template-columns:200px repeat(4,1fr);border-bottom:1px solid rgba(75,40,130,.07);transition:background .15s;}
+.compare-row:last-child{border-bottom:none}
+.compare-row:hover{background:rgba(75,40,130,.03)}
+.cr-label{padding:14px;font-size:13px;font-weight:500;color:var(--text2);background:rgba(75,40,130,.02);border-right:1px solid var(--border);}
+.cr-cell{padding:14px;text-align:center;font-size:13px;color:var(--text2);border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+.cr-cell:last-child{border-right:none}
+.cr-cell.hl{background:rgba(200,146,42,.04)}
+
+/* ════ REDEMPTION ════ */
+.redeem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.redeem-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;box-shadow:var(--shadow);transition:all .25s;}
+.redeem-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(75,40,130,.15);border-color:var(--purple)}
+.rc-icon{font-size:36px;margin-bottom:12px}
+.rc-title{font-size:16px;font-weight:500;color:var(--text);margin-bottom:8px}
+.rc-desc{font-size:14px;color:var(--text3);line-height:1.6; font-weight:300;}
+.rc-miles{margin-top:16px;display:inline-block;padding:6px 16px;border-radius:20px;background:var(--purple-xl);color:var(--purple);font-size:13px;font-weight:500;}
+
+/* ════ CHARTS & NOTES ════ */
+.chart-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:28px}
+.cbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+.cbox-title{font-size:14px;color:var(--text2);margin-bottom:4px;font-weight:500}
+.cbox-sub{font-size:13px;color:var(--text3);margin-bottom:16px; font-weight:300;}
+.ch-wrap{position:relative;height:220px}
+.note-box{background:rgba(200,146,42,.07);border:1px solid rgba(200,146,42,.25);border-radius:8px;padding:16px;font-size:13px;color:var(--text2);line-height:1.7;margin-top:20px;display:flex;gap:12px;align-items:flex-start;}
+.note-icon{font-size:18px;flex-shrink:0;}
+
+/* ════ FLEET SYNERGY ════ */
+.fleet-synergy { display: flex; gap: 40px; align-items: center; background: var(--purple-xl); border-radius: 16px; padding: 40px; margin-top: 40px; position: relative; overflow: hidden; }
+.fleet-synergy::after { content:'✈'; position: absolute; right: -20px; bottom: -40px; font-size: 180px; opacity: 0.05; color: var(--purple); }
+.fs-content { flex: 1; position: relative; z-index: 2; }
+.fs-title { font-size: 24px; font-weight: 500; color: var(--purple); margin-bottom: 12px; }
+.fs-desc { font-size: 15px; color: var(--text2); margin-bottom: 24px; line-height: 1.6; font-weight:300;}
+.btn-primary { display: inline-block; padding: 12px 28px; border-radius: 8px; background: var(--purple); color: #fff; font-weight: 500; text-decoration: none; transition: 0.2s; font-size: 14px; }
+.btn-primary:hover { background: var(--purple-d); box-shadow: 0 4px 15px rgba(75,40,130,0.3); }
+
+/* ════ MODAL ════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,16,24,.82);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;}
+.modal-overlay.open{display:flex}
+.modal{background:var(--body);width:100%;max-width:800px;border-radius:14px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.5);animation:mIn .3s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-hd{padding:32px 36px 28px;position:relative;overflow:hidden;}
+.modal-close{position:absolute;top:18px;right:20px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:5;}
+.modal-bd{padding:28px 36px}
+.tabs-row{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:28px; overflow-x:auto;}
+.tab-btn{padding:12px 22px;font-size:14px;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s; white-space:nowrap;}
+.tab-btn.active{color:var(--purple);border-bottom-color:var(--purple);font-weight:500;}
+.tab-pane{display:none} .tab-pane.active{display:block}
+
+/* FOOTER */
+.footer{background:var(--dark);padding:40px 52px;text-align:center; color:rgba(255,255,255,.7);}
+
+@media(max-width:900px){
+  .nav,.section,.hero-body,.hero-right{padding-left:24px;padding-right:24px}
+  .hero-body{flex-direction:column;gap:32px} .hero-right{max-width:100%;min-width:0}
+  .modal-bd,.modal-hd{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-gem">ROP</div>
+      <div>
+        <div class="nav-title">รอยัล ออร์คิด พลัส</div>
+        <div class="nav-sub">คู่มือสิทธิประโยชน์และสัมภาระ 2026</div>
+      </div>
+    </div>
+    <div class="nav-pills">
+      <button class="npill active" onclick="goto('tiers')">ระดับสมาชิก</button>
+      <button class="npill" onclick="goto('baggage')">สัมภาระ</button>
+      <button class="npill" onclick="goto('qualifying')">เงื่อนไข</button>
+      <button class="npill" onclick="goto('earning')">สะสมไมล์</button>
+      <button class="npill" onclick="goto('compare')">เปรียบเทียบ</button>
+      <button class="npill" onclick="window.location.href='./thai_airways_fleet.html'">ฝูงบินใหม่</button>
+    </div>
+  </nav>
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="hero-eyebrow">✦ อัปเดตล่าสุด 2 มีนาคม 2026 · Piece Concept</div>
+      <div class="hero-h1">ยกระดับ<br>ประสบการณ์<br><em style="color:var(--gold-l); font-style:normal;">ที่เหนือกว่า</em></div>
+      <div class="hero-h2">โปรแกรมสะสมไมล์จากการบินไทย</div>
+      <p class="hero-desc">
+        ตั้งแต่วันที่ 2 มีนาคม 2026 การบินไทยได้ปรับปรุงสิทธิประโยชน์ใหม่สำหรับสมาชิก 
+        ด้วยระบบ <strong>Piece Concept</strong> เพิ่มจำนวนชิ้นสัมภาระสำหรับสมาชิกระดับ Platinum, Gold และ Silver 
+        มอบความยืดหยุ่นที่มากขึ้นทั้งเที่ยวบินในและต่างประเทศ
+      </p>
+      <div class="hero-kpis">
+        <div class="hkpi"><div class="hkpi-v">4</div><div class="hkpi-l">ระดับสมาชิก</div></div>
+        <div class="hkpi"><div class="hkpi-v">26</div><div class="hkpi-l">พันธมิตร Star Alliance</div></div>
+        <div class="hkpi"><div class="hkpi-v">3ปี</div><div class="hkpi-l">อายุไมล์สะสม</div></div>
+        <div class="hkpi"><div class="hkpi-v">32kg</div><div class="hkpi-l">น้ำหนักสูงสุดต่อชิ้น</div></div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="goto('tiers')">สำรวจสิทธิประโยชน์</button>
+        <button class="btn-outline" onclick="goto('baggage')">คู่มือสัมภาระ</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="tier-preview" onclick="openTierModal('platinum')">
+        <div class="tp-gem" style="background:linear-gradient(135deg,#4B2882,#6B44A8)">💎</div>
+        <div>
+          <div class="tp-name">Platinum</div>
+          <div class="tp-miles">80,000 ไมล์ที่ใช้จัดสถานภาพ × 2 ปี</div>
+        </div>
+        <div class="tp-arrow">›</div>
+      </div>
+      <div class="tier-preview" onclick="openTierModal('gold')">
+        <div class="tp-gem" style="background:linear-gradient(135deg,#C8922A,#E8B84B)">🥇</div>
+        <div>
+          <div class="tp-name">Gold</div>
+          <div class="tp-miles">50,000 ไมล์ / 40 เที่ยวบินระยะไกล</div>
+        </div>
+        <div class="tp-arrow">›</div>
+      </div>
+      <div class="tier-preview" onclick="openTierModal('silver')">
+        <div class="tp-gem" style="background:linear-gradient(135deg,#7A8DA0,#A0B0C0)">🥈</div>
+        <div>
+          <div class="tp-name">Silver</div>
+          <div class="tp-miles">10,000 ไมล์เงื่อนไขใน 12 เดือน</div>
+        </div>
+        <div class="tp-arrow">›</div>
+      </div>
+      <div class="tier-preview" onclick="openTierModal('basic')">
+        <div class="tp-gem" style="background:linear-gradient(135deg,#4A5568,#6B7280)">🌸</div>
+        <div>
+          <div class="tp-name">Basic Member</div>
+          <div class="tp-miles">สมัครฟรีผ่าน thaiairways.com</div>
+        </div>
+        <div class="tp-arrow">›</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section class="section" id="tiers">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Membership Tiers</div>
+    <h2 class="sec-h">4 ระดับความเหนือชั้น</h2>
+    <p class="sec-sub">แต่ละระดับมอบประสบการณ์การเดินทางที่ดีเยี่ยมยิ่งขึ้น คลิกบนการ์ดแต่ละใบเพื่อดูรายละเอียดเชิงลึก เช่น การเข้าใช้เลานจ์ การอัปเกรด และอื่นๆ</p>
+  </div>
+
+  <div class="tier-grid">
+    <!-- PLATINUM -->
+    <div class="tier-card" onclick="openTierModal('platinum')" style="--tc-a:#321858;--tc-b:#4B2882;--tc-xl:#EDE6F8">
+      <div class="tc-header">
+        <div class="tc-gem-bg">💎</div>
+        <div class="tc-header-content">
+          <div class="tc-badge">✦ สถานะสูงสุด (Elite)</div>
+          <div class="tc-title">Platinum</div>
+          <div class="tc-miles">80,000 ไมล์สะสม (เฉพาะการบินไทยชั้น First/Silk) · 2 รอบปี</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-benefit"><span class="tc-bicon">✈️</span><div class="tc-btext"><strong>โบนัสไมล์สะสม:</strong> +20% เมื่อบินกับการบินไทย</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🏛️</span><div class="tc-btext"><strong>ห้องรับรอง:</strong> Royal First Lounge ทั่วโลก + ผู้ติดตาม 1 ท่าน</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🧳</span><div class="tc-btext"><strong>สัมภาระ:</strong> เพิ่มสูงสุด 2 ชิ้น (32กก./ชิ้น) เส้นทางต่างประเทศ</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">⬆️</span><div class="tc-btext"><strong>อัปเกรด:</strong> ฟรีอัปเกรดแบบไม่จำกัด (ทุกๆ 50,000 ไมล์)</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🚀</span><div class="tc-btext"><strong>ช่องทางพิเศษ:</strong> เช็คอินและตรวจคนเข้าเมือง (Fast-track)</div></div>
+      </div>
+      <div class="tc-footer" style="background:var(--purple-xl)">
+        <span class="tc-total">Star Alliance: <strong>Gold</strong></span>
+        <button class="tc-more-btn" style="border-color:var(--purple);color:var(--purple)">ดูทั้งหมด →</button>
+      </div>
+    </div>
+    <!-- GOLD -->
+    <div class="tier-card" onclick="openTierModal('gold')" style="--tc-a:#9A6E1A;--tc-b:#C8922A;--tc-xl:#FDF3DC">
+      <div class="tc-header">
+        <div class="tc-gem-bg">🥇</div>
+        <div class="tc-header-content">
+          <div class="tc-badge">✦ สถานะพรีเมียม</div>
+          <div class="tc-title">Gold</div>
+          <div class="tc-miles">50,000 ไมล์ หรือ 40 เที่ยวบินระยะไกล · 12 เดือน</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-benefit"><span class="tc-bicon">✈️</span><div class="tc-btext"><strong>โบนัสไมล์สะสม:</strong> +10% เมื่อบินกับการบินไทย</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🏛️</span><div class="tc-btext"><strong>ห้องรับรอง:</strong> Royal Silk Lounge และ Star Alliance Gold</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🧳</span><div class="tc-btext"><strong>สัมภาระ:</strong> เพิ่ม 1 ชิ้น (32กก.) เส้นทางต่างประเทศ</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">⬆️</span><div class="tc-btext"><strong>อัปเกรด:</strong> สิทธิ์อัปเกรดฟรี 1 เที่ยวบินไป-กลับ</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🚀</span><div class="tc-btext"><strong>ลำดับความสำคัญ:</strong> ฝากกระเป๋าและขึ้นเครื่องก่อน</div></div>
+      </div>
+      <div class="tc-footer" style="background:var(--gold-xl)">
+        <span class="tc-total">Star Alliance: <strong>Gold</strong></span>
+        <button class="tc-more-btn" style="border-color:var(--gold-d);color:var(--gold-d)">ดูทั้งหมด →</button>
+      </div>
+    </div>
+    <!-- SILVER -->
+    <div class="tier-card" onclick="openTierModal('silver')" style="--tc-a:#5A6978;--tc-b:#8A9BAE;--tc-xl:#EEF2F5">
+      <div class="tc-header">
+        <div class="tc-gem-bg">🥈</div>
+        <div class="tc-header-content">
+          <div class="tc-badge">✦ เริ่มต้นเหนือระดับ</div>
+          <div class="tc-title">Silver</div>
+          <div class="tc-miles">10,000 ไมล์ใน 12 เดือน | 15,000 ไมล์ใน 24 เดือน</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-benefit"><span class="tc-bicon">✈️</span><div class="tc-btext"><strong>โบนัสไมล์สะสม:</strong> +5% เมื่อบินกับการบินไทย</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🏛️</span><div class="tc-btext"><strong>ห้องรับรอง:</strong> Star Alliance Silver (เงื่อนไขใช้งานได้เฉพาะบางกรณี)</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🧳</span><div class="tc-btext"><strong>สัมภาระ:</strong> เพิ่ม 1 ชิ้น (23กก.) เฉพาะระหว่างประเทศ</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🎯</span><div class="tc-btext"><strong>ลำดับความสำคัญ:</strong> รอการยืนยันที่นั่งเป็นลำดับแรกเมื่อที่นั่งเต็ม</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">⚠️</span><div class="tc-btext"><strong>หมายเหตุ:</strong> ไม่มีน้ำหนักเพิ่มสำหรับเที่ยวบินภายในประเทศ</div></div>
+      </div>
+      <div class="tc-footer" style="background:var(--silver-xl)">
+        <span class="tc-total">Star Alliance: <strong>Silver</strong></span>
+        <button class="tc-more-btn" style="border-color:#5A6978;color:#5A6978">ดูทั้งหมด →</button>
+      </div>
+    </div>
+    <!-- BASIC -->
+    <div class="tier-card" onclick="openTierModal('basic')" style="--tc-a:#374151;--tc-b:#6B7280;--tc-xl:#F9FAFB">
+      <div class="tc-header">
+        <div class="tc-gem-bg">🌸</div>
+        <div class="tc-header-content">
+          <div class="tc-badge">✦ สมัครฟรี</div>
+          <div class="tc-title">Basic</div>
+          <div class="tc-miles">บุคคลทั่วไปอายุตั้งแต่ 2 ปีขึ้นไป · ฟรีค่าธรรมเนียมสมัคร</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-benefit"><span class="tc-bicon">✈️</span><div class="tc-btext"><strong>สะสมไมล์:</strong> ทั้งการบินไทยและพันธมิตร Star Alliance</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🎟️</span><div class="tc-btext"><strong>แลกสิทธิ์:</strong> เที่ยวบิน, อัปเกรด, โรงแรม, เช่ารถ</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">💳</span><div class="tc-btext"><strong>พันธมิตร:</strong> บัตรเครดิต, ร้านอาหาร, ไลฟ์สไตล์ชอปปิง</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🎁</span><div class="tc-btext"><strong>ต้อนรับ:</strong> รับเพิ่มฟรี 2,500 ไมล์ หลังบินไฟลต์แรกด้วยราคาปกติ</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">⏳</span><div class="tc-btext"><strong>อายุไมล์:</strong> 3 ปี (หมดอายุตามไตรมาส)</div></div>
+      </div>
+      <div class="tc-footer" style="background:#F9FAFB">
+        <span class="tc-total">Star Alliance: <strong>Basic</strong></span>
+        <button class="tc-more-btn" style="border-color:#6B7280;color:#6B7280">ดูทั้งหมด →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAGGAGE -->
+<section class="section section-alt" id="baggage">
+  <div class="sec-hd">
+    <div class="sec-label">✦ กฎสัมภาระใหม่ (Piece Concept) — มีผล 2 มีนาคม 2026</div>
+    <h2 class="sec-h">สิทธิ์สัมภาระตามระดับสมาชิก</h2>
+    <p class="sec-sub">สมาชิก Platinum, Gold และ Silver ได้รับสิทธิ์จำนวนชิ้นที่เพิ่มขึ้นตามนโยบาย Piece Concept แตกต่างกันตามเส้นทางและชั้นบริการ</p>
+  </div>
+
+  <div class="route-tabs">
+    <button class="rtab active" onclick="switchRoute('domestic',this)">🇹🇭 เที่ยวบินภายในประเทศ (Domestic)</button>
+    <button class="rtab" onclick="switchRoute('international',this)">🌏 เที่ยวบินระหว่างประเทศ (International)</button>
+  </div>
+
+  <!-- DOMESTIC -->
+  <div id="bag-domestic">
+    <div class="baggage-table-wrap">
+      <table class="bag-table">
+        <thead>
+          <tr>
+            <th class="bag-th-class" style="width:280px">ชั้นโดยสาร<br><span style="font-weight:300;font-size:11px">(น้ำหนักมาตรฐานจากตั๋ว)</span></th>
+            <th class="bag-th-class" style="background:#1A1018;text-align:center;padding:14px;font-size:12px;color:rgba(255,255,255,.8);" colspan="3">น้ำหนักและจำนวนชิ้นเพิ่มพิเศษสำหรับสมาชิก ROP</th>
+          </tr>
+          <tr>
+            <td class="bag-td-class" style="background:#F5F2EF"></td>
+            <th class="bag-th-tier" style="background:#4B2882">💎 PLATINUM</th>
+            <th class="bag-th-tier" style="background:#C8922A">🥇 GOLD</th>
+            <th class="bag-th-tier" style="background:#8A9BAE;border-right:none;color:#1A1018">🥈 SILVER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-silk">Royal Silk</span></div>
+              <div class="normal-allow">รหัสตั๋ว: C / D / J / Z / I<br><strong>ปกติ: 1 ชิ้น (32 กก.)</strong></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-plat">+2 ชิ้น (ชิ้นละ 52 กก.)</span></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-gold">+1 ชิ้น (52 กก.)</span></div>
+            </td>
+            <td class="bag-td"><div style="font-size:22px;color:#D1D5DB;text-align:center">—</div><div class="bag-note" style="text-align:center">ไม่มีสิทธิ์</div></td>
+          </tr>
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-prem">Premium Economy</span></div>
+              <div class="normal-allow">รหัสตั๋ว: U / E<br><strong>ปกติ: 1 ชิ้น (23 กก.)</strong></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-plat">+2 ชิ้น (ชิ้นละ 23 กก.)</span></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-gold">+1 ชิ้น (23 กก.)</span></div>
+            </td>
+            <td class="bag-td"><div style="font-size:22px;color:#D1D5DB;text-align:center">—</div><div class="bag-note" style="text-align:center">ไม่มีสิทธิ์</div></td>
+          </tr>
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-eco">Economy (ชั้นประหยัดทั่วไป)</span></div>
+              <div class="normal-allow">ทุกรหัสการจองของชั้นประหยัด<br><strong>ปกติ: 1 ชิ้น (23 กก.)</strong></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-plat">+2 ชิ้น (ชิ้นละ 23 กก.)</span></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-gold">+1 ชิ้น (23 กก.)</span></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-silver">+1 ชิ้น (23 กก.)</span></div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <span class="note-icon">⚠️</span>
+      <span>* <strong>สมาชิกระดับ Silver จะไม่ได้สิทธิ์</strong> สัมภาระเพิ่มสำหรับเที่ยวบินภายในประเทศในชั้น Royal Silk และ Premium Economy — ได้สิทธิ์เฉพาะในชั้นประหยัด (Economy) เท่านั้น</span>
+    </div>
+  </div>
+
+  <!-- INTL -->
+  <div id="bag-international" style="display:none">
+    <div class="baggage-table-wrap">
+      <table class="bag-table">
+        <thead>
+          <tr>
+            <th class="bag-th-class" style="width:280px">ชั้นโดยสาร<br><span style="font-weight:300;font-size:11px">(น้ำหนักมาตรฐานจากตั๋ว)</span></th>
+            <th class="bag-th-class" style="background:#1A1018;text-align:center;padding:14px;font-size:12px;color:rgba(255,255,255,.8);" colspan="3">จำนวนชิ้นเพิ่มพิเศษสำหรับสมาชิก ROP (น้ำหนักคงเดิม)</th>
+          </tr>
+          <tr>
+            <td class="bag-td-class" style="background:#F5F2EF"></td>
+            <th class="bag-th-tier" style="background:#4B2882">💎 PLATINUM</th>
+            <th class="bag-th-tier" style="background:#C8922A">🥇 GOLD</th>
+            <th class="bag-th-tier" style="background:#8A9BAE;border-right:none;color:#1A1018">🥈 SILVER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-first">Royal First (F/A/P)</span></div>
+              <div class="normal-allow">อักษรการจอง: F / A / P<br><strong>ปกติ: 3 ชิ้น (32 กก./ชิ้น)</strong></div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-plat">+2 ชิ้น · (32 กก./ชิ้น)</span></div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-gold">+1 ชิ้น · (32 กก.)</span></div>
+            </td>
+            <td class="bag-td" rowspan="4">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-silver">+1 ชิ้น · (23 กก.)</span></div>
+              <div class="bag-note" style="margin-top:6px;text-align:center">(ทุกชั้นโดยสาร)</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-first">Royal First (O)</span></div>
+              <div class="normal-allow">O<br><strong>ปกติ: 2 ชิ้น (32 กก./ชิ้น)</strong></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-silk">Royal Silk</span></div>
+              <div class="normal-allow">C / D / J / Z / I / R<br><strong>ปกติ: 2 ชิ้น (32 กก./ชิ้น)</strong></div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-plat">+2 ชิ้น · (32 กก./ชิ้น)</span></div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-gold">+1 ชิ้น · (32 กก.)</span></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-premplus">Prem Economy Plus** (Z/I)</span></div>
+              <div class="normal-allow">Z / I<br><strong>ปกติ: 2 ชิ้น (32 กก./ชิ้น)</strong></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-prem">Premium Economy (U/E)</span></div>
+              <div class="normal-allow">U / E<br><strong>ปกติ: 2 ชิ้น (23 กก./ชิ้น)</strong></div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-plat">+2 ชิ้น · (23 กก./ชิ้น)</span></div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-gold">+1 ชิ้น · (23 กก.)</span></div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-silver">+1 ชิ้น · (23 กก.)</span></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-eco">Economy (Y/B/M/H... พิเศษ)</span></div>
+              <div class="normal-allow">Y / B / M / H / Q / T<br><strong>ปกติ: 2 ชิ้น (23 กก./ชิ้น)</strong></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-eco">Economy โปรโมชัน (K/S/V...)</span></div>
+              <div class="normal-allow">K / S / V / W*** / L*** / X / N<br><strong>ปกติ: 1 ชิ้น (23 กก.)</strong></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-plat">+2 ชิ้น · (23 กก./ชิ้น)</span></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-gold">+1 ชิ้น · (23 กก.)</span></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap"><span class="bag-pill bp-silver">+1 ชิ้น · (23 กก.)</span></div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box" style="margin-bottom:10px">
+      <span class="note-icon">⚠️</span>
+      <span>* สำหรับเส้นทางระหว่างประเทศ สมาชิกระดับ Silver จะได้สิทธิ์เพื่มจำนวน 1 ชิ้น (น้ำหนักแค่ 23 กก. เสมอ) ในทุกๆ ชั้นโดยสาร</span>
+    </div>
+    <div class="note-box">
+      <span class="note-icon">✈️</span>
+      <span>** <strong>Premium Economy Plus</strong> (Z/I) ให้บริการเฉพาะบางเส้นทางที่บินด้วยฝูงบิน Airbus A330-300 เท่านั้น<br>*** <strong>รหัสตั๋ว W, L</strong> บางจุดหมายปลายทาง(โปรโมชั่นจัดหนัก) อาจไม่ได้สัมภาระตั้งต้น กรุณาตรวจสอบก่อนเดินทาง</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════ QUALIFICATIONS ════ -->
+<section class="section" id="qualifying">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Status Qualification</div>
+    <h2 class="sec-h">เกณฑ์การเลื่อนรักษาสถานภาพ</h2>
+    <p class="sec-sub">ระบบจะคำนวณไมล์แบบ Rolling Basis ตามรอบการประเมิน 12 และ 24 เดือนล่าสุด โดยสถานะใหม่จะมีอายุ 2 ปีนับจากวันที่ได้ปรับสถานะ</p>
+  </div>
+  <div class="qual-grid">
+    <div class="qual-card">
+      <div class="qual-head" style="--qc-a:#321858;--qc-b:#4B2882">
+        <div class="qual-head-bg">💎</div>
+        <div class="qual-head-label">Top Status</div>
+        <div class="qual-head-title">Platinum</div>
+      </div>
+      <div class="qual-body">
+        <div class="qual-row"><span class="qual-key">ตามรอบ 12 เดือน</span><span class="qual-val" style="color:var(--purple)">80,000 ไมล์</span></div>
+        <div class="qual-row"><span class="qual-key">จำนวนรอบติดต่อกัน</span><span class="qual-val">2 × 12 เดือน (ต่อเนื่อง)</span></div>
+        <div class="qual-row"><span class="qual-key">ชั้นโดยสารที่นับ</span><span class="qual-val">First และ Silk เท่านั้น</span></div>
+        <div class="qual-row"><span class="qual-key">นับไมล์พันธมิตร?</span><span class="qual-val" style="color:var(--magenta)">ไม่นับ เฉพาะของการบินไทย</span></div>
+      </div>
+    </div>
+    <div class="qual-card">
+      <div class="qual-head" style="--qc-a:#9A6E1A;--qc-b:#C8922A">
+        <div class="qual-head-bg">🥇</div>
+        <div class="qual-head-label">Premium Status</div>
+        <div class="qual-head-title">Gold</div>
+      </div>
+      <div class="qual-body">
+        <div class="qual-row"><span class="qual-key">Option ที่ 1 (12ด.)</span><span class="qual-val" style="color:var(--gold-d)">50,000 ไมล์</span></div>
+        <div class="qual-row"><span class="qual-key">Option ที่ 2 (24ด.)</span><span class="qual-val">80,000 ไมล์</span></div>
+        <div class="qual-row"><span class="qual-key">Option แบบรอบบิน</span><span class="qual-val">40 เที่ยวบินระยะไกล</span></div>
+        <div class="qual-row"><span class="qual-key">คลาสที่โดนยกเว้น</span><span class="qual-val" style="color:var(--magenta)">T K S G V W L</span></div>
+      </div>
+    </div>
+    <div class="qual-card">
+      <div class="qual-head" style="--qc-a:#5A6978;--qc-b:#8A9BAE">
+        <div class="qual-head-bg">🥈</div>
+        <div class="qual-head-label">Entry Elite</div>
+        <div class="qual-head-title">Silver</div>
+      </div>
+      <div class="qual-body">
+        <div class="qual-row"><span class="qual-key">Option ที่ 1 (12ด.)</span><span class="qual-val" style="color:var(--silver-l); font-weight:600">10,000 ไมล์</span></div>
+        <div class="qual-row"><span class="qual-key">Option ที่ 2 (24ด.)</span><span class="qual-val">15,000 ไมล์</span></div>
+        <div class="qual-row"><span class="qual-key">นับไมล์พันธมิตร?</span><span class="qual-val">นับเที่ยวบิน Star Alliance</span></div>
+        <div class="qual-row"><span class="qual-key">สิทธิ์ใน Star Alliance</span><span class="qual-val">Silver</span></div>
+      </div>
+    </div>
+    <div class="qual-card">
+      <div class="qual-head" style="--qc-a:#374151;--qc-b:#6B7280">
+        <div class="qual-head-bg">🌸</div>
+        <div class="qual-head-label">Free Entry</div>
+        <div class="qual-head-title">Basic</div>
+      </div>
+      <div class="qual-body">
+        <div class="qual-row"><span class="qual-key">เงื่อนไขเข้าร่วม</span><span class="qual-val" style="color:#16A34A">สมัครออนไลน์ฟรี</span></div>
+        <div class="qual-row"><span class="qual-key">อายุขั้นต่ำ</span><span class="qual-val">2 ปีบริบูรณ์</span></div>
+        <div class="qual-row"><span class="qual-key">โบนัสต้อนรับ</span><span class="qual-val" style="color:var(--gold-d)">2,500 ไมล์หลังบินไฟลต์แรก</span></div>
+        <div class="qual-row"><span class="qual-key">วันหมดอายุของไมล์</span><span class="qual-val">3 ปีโดยประเมินทุกไตรมาส</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MILE EARNING ════ -->
+<section class="section section-alt" id="earning">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Miles Earning</div>
+    <h2 class="sec-h">ตารางการสะสมไมล์</h2>
+    <p class="sec-sub">โบนัสทวีคูณไมล์สะสมจะถูกนำมาคำนวณซ้อนทับกันระหว่างตัวคูณคลาสตามจริง กับโบนัสตามสถานภาพของสมาชิก</p>
+  </div>
+
+  <div class="earn-grid">
+    <div class="earn-card">
+      <div class="earn-card-head">
+        <div class="earn-card-icon" style="background:rgba(75,40,130,.1)">✈️</div>
+        <div>
+          <div class="earn-card-title">รหัสชั้นโดยสารของการบินไทย</div>
+          <div class="earn-card-sub">% ไมล์สะสมตามระยะทางบินจริง</div>
+        </div>
+      </div>
+      <table class="earn-table">
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-first">Royal First F/A/P</span></td><td class="earn-td">ได้ไมล์ 150%</td></tr>
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-silk">Royal Silk C/D/J/Z/I/R</span></td><td class="earn-td">ได้ไมล์ 150%</td></tr>
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-prem">Premium Eco U/Y/B</span></td><td class="earn-td">ได้ไมล์ 110%</td></tr>
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-eco">Economy H/M/Q/T</span></td><td class="earn-td">ได้ไมล์ 100%</td></tr>
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-eco">Economy K/S/V/W/L</span></td><td class="earn-td">ได้ไมล์ 50%</td></tr>
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-eco">Economy โปรโมชั่น X/N</span></td><td class="earn-td">ได้ไมล์ 25%</td></tr>
+        <tr class="earn-tr" style="background:rgba(75,40,130,.02)"><td class="earn-td" style="font-size:12px;color:var(--text3)" colspan="2">ขั้นต่ำ 500 ไมล์ หากระยะทางบินการบินไทยสั้นกว่า 500 ไมล์</td></tr>
+      </table>
+    </div>
+
+    <div class="earn-card">
+      <div class="earn-card-head">
+        <div class="earn-card-icon" style="background:rgba(200,146,42,.12)">⭐</div>
+        <div>
+          <div class="earn-card-title">โบนัสสถานะตอกย้ำความภักดี</div>
+          <div class="earn-card-sub">บวกเพิ่มจากเที่ยวบินที่ให้บริการโดยการบินไทย</div>
+        </div>
+      </div>
+      <table class="earn-table">
+        <tr class="earn-tr"><td class="earn-td">💎 Platinum</td><td class="earn-td" style="color:var(--purple)">+20% โบนัสไมล์</td></tr>
+        <tr class="earn-tr"><td class="earn-td">🥇 Gold</td><td class="earn-td" style="color:var(--gold-d)">+10% โบนัสไมล์</td></tr>
+        <tr class="earn-tr"><td class="earn-td">🥈 Silver</td><td class="earn-td" style="color:var(--silver)">+5% โบนัสไมล์</td></tr>
+        <tr class="earn-tr"><td class="earn-td">🌸 Basic</td><td class="earn-td" style="color:var(--text3)">ไม่มีโบนัส</td></tr>
+        <tr class="earn-tr" style="background:rgba(200,146,42,.04)">
+          <td class="earn-td" colspan="2" style="font-size:13px;color:var(--text2)">
+            <strong>ตัวอย่าง:</strong> 1,000ไมล์ Royal Silk (ได้150%) + เป็นระดับ Gold (+10%) = <span style="color:var(--purple);font-family:'JetBrains Mono',monospace">1,650 ไมล์</span>
+          </td>
+        </tr>
+        <tr class="earn-tr"><td class="earn-td">💳 การแลกคะแนนบัตรเครดิต</td><td class="earn-td" style="color:var(--text2)">เทียบอัตรา 1:1 (US)</td></tr>
+        <tr class="earn-tr"><td class="earn-td">🛏 พันธมิตรโรงแรมที่พัก</td><td class="earn-td" style="color:var(--text2)">อัตราแล้วแต่โรงแรม</td></tr>
+        <tr class="earn-tr"><td class="earn-td">🛒 ซื้อไมล์สะสม</td><td class="earn-td" style="color:var(--text2)">$35 / 1,000 (สูงสุด 150K)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="cbox">
+      <div class="cbox-title">จำนวนไมล์ขั้นต่ำรายปีเพื่อปัดระดับ</div>
+      <div class="cbox-sub">รอบเดือนปีล่าสุดเพื่อขึ้นระดับ</div>
+      <div class="ch-wrap"><canvas id="chartTierMiles"></canvas></div>
+    </div>
+    <div class="cbox">
+      <div class="cbox-title">อัตราส่วนโบนัสไมล์ตอกย้ำความภักดี</div>
+      <div class="cbox-sub">ร้อยละที่จะได้จากยอดระยะทางบินตามจริง</div>
+      <div class="ch-wrap"><canvas id="chartBonus"></canvas></div>
+    </div>
+    <div class="cbox">
+      <div class="cbox-title">สัมภาระตั๋วเส้นทางต่างประเทศ (เปรียบเทียบ Platinum)</div>
+      <div class="cbox-sub">แสดงชิ้นตามคลาสมาตรฐานรวมกับสิทธิ์พิเศษ</div>
+      <div class="ch-wrap"><canvas id="chartBag"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FULL COMPARE ════ -->
+<section class="section" id="compare">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Full Comparison</div>
+    <h2 class="sec-h">ตารางเปรียบเทียบทุกมิติ</h2>
+    <p class="sec-sub">เปรียบเทียบสิทธิ์ต่างระดับต่างๆ อย่างชัดเจนในทุกองค์ประกอบของการเดินทาง</p>
+  </div>
+  <div class="compare-wrap">
+    <div class="compare-inner">
+      <div class="compare-head">
+        <div class="ch-empty">สิทธิประโยชน์ (Benefit)</div>
+        <div class="ch-tier">🌸 Basic</div>
+        <div class="ch-tier">🥈 Silver</div>
+        <div class="ch-tier highlight">🥇 Gold</div>
+        <div class="ch-tier highlight">💎 Platinum</div>
+      </div>
+      <div id="compare-rows"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ REDEMPTION ════ -->
+<section class="section section-alt" id="redeem">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Mile Redemption</div>
+    <h2 class="sec-h">การแลกใช้ไมล์</h2>
+    <p class="sec-sub">นำไมล์ของคุณไปใช้กับตั๋วเครื่องบินฟรี, เลื่อนชั้นโดยสาร, โรงแรมหรูระดับโลก หรือกิจกรรมไลฟ์สไตล์อื่นๆ</p>
+  </div>
+  <div class="redeem-grid">
+    <div class="redeem-card"><div class="rc-icon">✈️</div><div class="rc-title">แลกเที่ยวบินรางวัล (Award)</div><div class="rc-desc">บินฟรีไปยังจุดหมายต่างๆ กับการบินไทย และสายการบินกลุ่มสตาร์อัลไลแอนซ์ 26 ราย ทั่วโลก</div><div class="rc-miles">เริ่มที่ 15,000 ไมล์</div></div>
+    <div class="redeem-card"><div class="rc-icon">⬆️</div><div class="rc-title">เลื่อนชั้นโดยสาร (Upgrade)</div><div class="rc-desc">อัปเกรดเป็น Royal Silk หรือ Royal First ด้วยฟีเจอร์ Cash Plus Miles ของการบินไทยที่คุ้มค่า</div><div class="rc-miles">เริ่มที่ 10,000 ไมล์</div></div>
+    <div class="redeem-card"><div class="rc-icon">🏨</div><div class="rc-title">แลกเข้าพักโรงแรม</div><div class="rc-desc">แลกรางวัลกับโรงแรมพันธมิตรของการบินไทยทั้งในเมืองไทย แรร์ไอเทมในเอเชีย และเมืองใหญ่ๆ ข้ามทวีป</div><div class="rc-miles">ขึ้นอยู่กับโรงแรม</div></div>
+    <div class="redeem-card"><div class="rc-icon">🚗</div><div class="rc-title">ติดต่อรถเช่าเดินทาง</div><div class="rc-desc">เปลี่ยนไมล์ให้เป็นความสะดวกสบายส่วนตัว ไม่ว่าจะขับเองขณะทัวร์หรือเลือกรถเช่าสปอร์ตคาร์หรูในต่างแดน</div><div class="rc-miles">เรทตามบริการ</div></div>
+    <div class="redeem-card"><div class="rc-icon">🍽️</div><div class="rc-title">รับประทานอาหารและกิจกรรม</div><div class="rc-desc">ดีลเด็ดสำหรับมิชลินหรือร้านอาหารพรีเมียมในไทย รวมถึงตั๋วการแสดงอีเว้นต์สุดพิเศษ และแพ็กเกจเวิร์กชอประดูสูง</div><div class="rc-miles">พ้อยต์เรทที่หลากหลาย</div></div>
+    <div class="redeem-card"><div class="rc-icon">🌐</div><div class="rc-title">ทริปรอบโลก (Round the World)</div><div class="rc-desc">ตั๋วเครื่องบินแบบหยุดหลายเมือง หลายทวีป ครอบคลุมพันธมิตร Star Alliance สามารถเหมาใช้ไมล์ออกเดินทางยาวๆ</div><div class="rc-miles">เริ่มที่ 90,000 ไมล์</div></div>
+  </div>
+</section>
+
+<!-- ════ FLEET SYNERGY ════ -->
+<section class="section" id="fleet-perks">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Fleet Concept synergy</div>
+    <h2 class="sec-h">ผสานประสบการณ์กับฝูงบินแห่งอนาคต</h2>
+    <p class="sec-sub">วิสัยทัศน์ในปี 2026 การบินไทยนำเครื่องรุ่นปรับปรุงการจัดวางเชื่อมโยงความสะดวกสบายของท่านสมาชิก</p>
+  </div>
+  <div class="fleet-synergy">
+    <div class="fs-content">
+      <h3 class="fs-title">สัมผัสมิติใหม่ในการเดินทางกับ Airbus A350 และ Boeing 777</h3>
+      <p class="fs-desc">
+        สมาชิกทุกระดับรวมถึง Silver, Gold และ Platinum สามารถใช้ข้อเสนอที่ดีที่สุดสำหรับการแลกใช้ไมล์อัพเกรดชั้นโดยสาร (Upgrade by Miles) เป็นที่นั่งสุดเอ็กคลูซีฟ <strong>Royal Silk Class</strong> หรือชั้นหนึ่งเหนือระดับ บนหลากหลายเที่ยวบินระยะไกลของเรา สิทธิประโยชน์พิเศษเหล่านี้ช่วยยกระดับให้ท่านสมาชิกได้ซึมซับการพักผ่อนด้วยที่นั่ง Flat-bed และประสบการณ์ความบันเทิงระดับเฟิร์สคลาส ก่อนถึงจุดหมายอย่างสมบูรณ์แบบ
+      </p>
+      <a href="./thai_airways_fleet.html" class="btn-primary">สำรวจคู่มือฝูงบินใหม่ 2026 ของการบินไทย</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer class="footer">
+  <div style="font-family:'Playfair Display',serif;font-size:24px;color:#fff;margin-bottom:8px">✦ Royal Orchid Plus</div>
+  <div style="font-family:'Prompt',sans-serif;font-size:12px;color:rgba(255,255,255,.5);line-height:1.6">
+    Thai Airways International · อัปเดตข้อมูลน้ำหนักสัมภาระ: 2 มีนาคม 2026 · ข้อมูลอ้างอิงจากบทความของ THAI In-flight Magazine<br>
+    สำหรับสำรองที่นั่ง & สมาชิกสัมพันธ์: thaiairways.com · ropsvc@thaiairways.com · โทร. +66 (0)2 356 1111
+  </div>
+</footer>
+
+<!-- ════ MODAL ════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeMif(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+// ══════════════════════════════════
+// TIER DATA THAI
+// ══════════════════════════════════
+const TIERS = {
+  platinum:{
+    name:'Platinum',emoji:'💎', grad:['#321858','#4B2882'],
+    q12:'80,000 ไมล์ (การบินไทย First/Business เท่านั้น)',
+    q24:'2 ช่วง 12 เดือน ติดต่อกัน',
+    sa:'Star Alliance Gold',
+    bonus:'+20% ไมล์โบนัสพิเศษ',
+    lounge:'Royal First lounges ทั่วโลก + แขก 1 ท่าน',
+    priorityCheckin:'ช่องทางเฉพาะ (Platinum check-in desk)',
+    priorityBoarding:'ขึ้นเครื่องก่อน',
+    waitlist:'ลำดับความสำคัญสูงสุด',
+    upgrades:'รับการอัปเกรดไปกลับ 1 ครั้งฟรี + สะสมเพิ่มทุกๆ 50,000 ไมล์ (โอนสิทธิ์ได้)',
+    tierBonus:'10,000 ไมล์ ทันทีเมื่อขึ้นสถานะ / รักษา',
+    statusBonus:'5,000 ไมล์ (เมื่อต่ออายุ)',
+    birthdayAward:'มีเซอร์ไพรส์หรือให้สิทธิ์',
+    immigrationFastTrack:'Fast-track ใช้งานได้ที่สุวรรณภูมิ (ไฟลต์อินเตอร์ฯ ไทย)',
+    mileExpiry:'ไม่มีวันหมดอายุ ตราบใดที่ทรงสภาพเป็น Platinum',
+    bagDomesticSilk:'+2 ชิ้น (52กก./ชิ้น)',
+    bagDomesticEco:'+2 ชิ้น (23กก./ชิ้น)',
+    bagIntlFirst:'+2 ชิ้น (32กก./ชิ้น)',
+    bagIntlSilk:'+2 ชิ้น (32กก./ชิ้น)',
+    bagIntlEco:'+2 ชิ้น (23กก./ชิ้น)',
+    notes:'ไมล์หลักเพื่อการรักษาสถานะ Platinum จะต้องมาจากการบินไทยในชั้น Royal First หรือ Royal Silk เท่านั้น สายการบินพันธมิตรไม่ถูกนำมาพิจารณาอัพแรงก์นี้',
+  },
+  gold:{
+    name:'Gold',emoji:'🥇', grad:['#9A6E1A','#C8922A'],
+    q12:'50,000 ไมล์คัดกรองใน 12 เดือน',
+    q24:'80,000 ไมล์ใน 24 เดือน',
+    sectors:'40 เที่ยวบินอินเตอร์ ไทยใน 12 เดือน (ยกเว้นตั๋วฟิกซ์ชั้นล่าง) ',
+    sa:'Star Alliance Gold',
+    bonus:'+10% ไมล์โบนัสพิเศษ',
+    lounge:'Royal Silk lounges ทั่วโลก + แขก 1 ท่าน',
+    priorityCheckin:'มีเคาน์เตอร์เฉพาะ',
+    priorityBoarding:'มีสิทธิ์',
+    waitlist:'ลำดับรอที่นั่งสูงกว่า Silver',
+    upgrades:'รับการอัปเกรดไปกลับ 1 ครั้งฟรี/ปี (รอบบิน)',
+    tierBonus:'5,000 ไมล์ เมื่อขึ้นสถานะ / ต่ออายุ',
+    birthdayAward:'ไม่มี',
+    immigrationFastTrack:'ไม่มีพาสตรวจลงตราด่วนพิเศษ',
+    mileExpiry:'หมดอายุแบบสแตนดาร์ดใน 3 ปี',
+    bagDomesticSilk:'+1 ชิ้น (52กก.)',
+    bagDomesticEco:'+1 ชิ้น (23กก.)',
+    bagIntlFirst:'+1 ชิ้น (32กก.)',
+    bagIntlSilk:'+1 ชิ้น (32กก.)',
+    bagIntlEco:'+1 ชิ้น (23กก.)',
+    notes:'ระดับ Gold ถือเป็นจุดคุ้มค่าที่ทุกคนต้องการ เนื่องจากเข้าเลานจ์และได้น้ำหนักเป๋าเพิ่ม เหมาะมากสำหรับคนบินเป็นประจำทั้งงานและการเดินทางครอบครัว',
+  },
+  silver:{
+    name:'Silver',emoji:'🥈', grad:['#5A6978','#8A9BAE'],
+    q12:'10,000 ไมล์คัดกรองใน 12 เดือน',
+    q24:'15,000 ไมล์คัดกรองใน 24 เดือน',
+    sa:'Star Alliance Silver',
+    bonus:'+5% ไมล์โบนัสพิเศษ',
+    lounge:'Star Alliance Silver lounges (บางบัตรโดยสารเท่านั้น)',
+    priorityCheckin:'ไม่มีช่องตรวจรับพิเศษ',
+    priorityBoarding:'ไม่มี',
+    waitlist:'มีลำดับการจองคิวแรกๆ (เที่ยวบินที่มีเครือข่าย SA)',
+    upgrades:'ไม่มีสิทธิ์ได้ฟรี (สามารถซื้อพ้อยต์ได้)',
+    tierBonus:'5,000 ไมล์ เมื่อได้เลื่อนขึ้น / ต่ออายุ',
+    birthdayAward:'ไม่มี',
+    immigrationFastTrack:'ไม่มีพาส',
+    mileExpiry:'มาตรฐาน 3 ปี',
+    bagDomesticSilk:'ไม่ได้สัมภาระเพิ่มเติม',
+    bagDomesticEco:'+1 ชิ้น (23กก.) เฉพาะ Economy เท่านั้น',
+    bagIntlFirst:'+1 ชิ้น (23กก.)',
+    bagIntlSilk:'+1 ชิ้น (23กก.)',
+    bagIntlEco:'+1 ชิ้น (23กก.)',
+    notes:'ระดับเข้าถึงง่ายที่สุดสำหรับคนขึ้นเครื่องการบินไทยหรือ Star Alliance บ้างเป็นครั้งคราว จุดเด่นคือรับโบนัส 5% ตลอดศก แต่กระเป๋าอาจมีเงื่อนไขภายในประเทศ',
+  },
+  basic:{
+    name:'Basic Member',emoji:'🌸', grad:['#374151','#6B7280'],
+    q12:'เพียงสมัครสมาชิก—ไม่เสียค่าใช้จ่าย',
+    sa:'สมาชิกทั่วไปเข้าโปรแกรม',
+    bonus:'ไม่มีค่าชดเชยพิเศษเพิ่ม',
+    lounge:'ไม่ได้รับการเข้าถึง (เว้นแต่จะใช้บินชั้นประหยัดหรู/แอร์พิเศษ)',
+    priorityCheckin:'ไม่มี',
+    priorityBoarding:'ไม่มี',
+    waitlist:'ไม่มีสิทธิเหนือคนอื่น',
+    upgrades:'สะสมเพื่อนำพ้อยต์มาจ่ายอัพเกรดภายหลังได้',
+    tierBonus:'2,500 ไมล์ต้อนรับหลังจากไฟลต์แรกด้วยบัตรโดยสารแบบได้เรท',
+    birthdayAward:'ไม่มี',
+    immigrationFastTrack:'ไม่มีสิทธิ์',
+    mileExpiry:'ทุก ๆ 3 ปีไมล์ที่เก่าที่สุดจะโดนหักออก',
+    bagDomesticSilk:'ไม่มี',
+    bagDomesticEco:'ไม่มี',
+    bagIntlFirst:'ไม่มี',
+    bagIntlSilk:'ไม่มี',
+    bagIntlEco:'ไม่มี',
+    notes:'เก็บสะสมเพื่อตั้งเป้าสู่ Silver อย่าลืมใส่เลข ROP ก่อนซื้อหรือตรวจเช็คอินทุกครั้งเพื่อความต่อเนื่อง ในช่วง 3 ปีไมล์จะไม่หายไปไหน',
+  },
+};
+
+window.openTierModal = function(tierId){
+  const t = TIERS[tierId];
+  const gradStyle = `background:linear-gradient(135deg,${t.grad[0]},${t.grad[1]})`;
+
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-hd" style="${gradStyle};position:relative">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div style="position:relative;z-index:2">
+        <div style="font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.7);margin-bottom:8px">รอยัล ออร์คิด พลัส โมเดลเจาะลึกสถานะสมาชิก</div>
+        <div style="font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:#fff;line-height:1;margin-bottom:4px;">${t.emoji} ${t.name}</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.8);">${t.sa} · ${t.bonus}</div>
+      </div>
+      <div style="position:absolute;right:-20px;bottom:-20px;font-size:150px;opacity:.08">${t.emoji}</div>
+    </div>
+    <div class="modal-bd">
+      <div class="tabs-row">
+        <div class="tab-btn active" onclick="mTab(this,'mt-overview')">สรุปภาพรวม (Overview)</div>
+        <div class="tab-btn" onclick="mTab(this,'mt-baggage')">สัมภาระที่พกได้ (Baggage)</div>
+        <div class="tab-btn" onclick="mTab(this,'mt-qualify')">อุปสรรคคุณสมบัติ (Qualification)</div>
+        <div class="tab-btn" onclick="mTab(this,'mt-perks')">สิทธิ์ความพิเศษ (All Perks)</div>
+      </div>
+
+      <div class="tab-pane active" id="mt-overview">
+        <div style="background:rgba(75,40,130,.04);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:18px;font-size:13px;color:var(--text2);line-height:1.8">${t.notes}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+          ${r('✈ โบนัสไมล์',t.bonus)}
+          ${r('🏛 เลานจ์พักฟื้น',t.lounge)}
+          ${r('⬆️ การอัปเกรดชั้น',t.upgrades)}
+          ${r('🎁 โบนัสต่ออายุ',t.tierBonus)}
+          ${r('📋 สถานะเครือข่ายโลก',t.sa)}
+          ${r('⏳ อายุไมล์สะสม',t.mileExpiry)}
+        </div>
+      </div>
+
+      <div class="tab-pane" id="mt-baggage">
+        <h4 style="font-size:13px;color:var(--gold);margin-bottom:14px">เส้นทางในประเทศ (อัปเดต 2 มี.ค. 26)</h4>
+        ${rb('Royal Silk (C/D/J/Z/I)',t.bagDomesticSilk,'class-silk')}
+        ${rb('Economy / ชั้นประหยัด',t.bagDomesticEco,'class-eco')}
+        <h4 style="font-size:13px;color:var(--gold);margin:18px 0 14px">เส้นทางระหว่างประเทศ</h4>
+        ${rb('Royal First',t.bagIntlFirst,'class-first')}
+        ${rb('Royal Silk',t.bagIntlSilk,'class-silk')}
+        ${rb('Premium Economy / Economy',t.bagIntlEco,'class-eco')}
+        <div class="note-box" style="margin-top:14px"><span class="note-icon">ℹ️</span><span>*ตั๋ว First และ Silk จะถูกจำกัดเพดานชิ้นนำพาสูงสุด 32กก./ชิ้น ในขณะที่ Economy ปกติโดนจำกัด 23กก./ชิ้น</span></div>
+      </div>
+
+      <div class="tab-pane" id="mt-qualify">
+        ${rq('เก็บไมล์ภายใน 12 เดือน',t.q12)}
+        ${t.q24?rq('เก็บไมล์เผื่อเวลา 24 เดือน',t.q24):''}
+        ${t.sectors?rq('นับเส้นทางรอบบิน',t.sectors):''}
+        ${rq('สถานะ Star Alliance ที่จะเทียบ',t.sa)}
+        ${rq('อายุของสถานภาพนี้',t.name==='Basic'?'ไม่กำหนด':'2 ปีนับตั้งแต่วันประเมินขึ้น')}
+      </div>
+
+      <div class="tab-pane" id="mt-perks">
+        ${rp('ความสำคัญในรอบเช็คอิน',t.priorityCheckin,'✅ มีสิทธิ์เฉพาะ','❌')}
+        ${rp('ขึ้นบนเครื่องก่อน / First call',t.priorityBoarding,'✅ ได้สิทธิ์','❌')}
+        ${rp('เข้าเลานจ์รอเครื่อง',t.lounge!=='ไม่ได้รับการเข้าถึง'?'✅ '+t.lounge:'❌ ส่วนใหญ่ไม่มีสิทธิเว้นจ่ายเงินหรือโปร')}
+        ${rp('อัปเกรดไฟลต์คอมพลีเมนทารี',t.upgrades.includes('ไม่มี')?'❌ '+t.upgrades:'✅ '+t.upgrades)}
+        ${rp('ลำดับสแตนบายรอเครื่องว่าง',t.waitlist,'✅ ให้ความสำคัญ')}
+        ${rp('จุดด่วนตรวจคนเข้าเมืองขาออกด่วน',t.immigrationFastTrack,'✅ ฟรี Fast-track','❌ ไม่อนุญาตให้ใช้พาส')}
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+};
+
+function r(label,val){return`<div style="background:white;border:1px solid var(--border);border-radius:8px;padding:14px"><div style="font-size:12px;color:var(--text3);margin-bottom:5px">${label}</div><div style="font-size:13px;font-weight:500;color:var(--text)">${val}</div></div>`}
+function rb(cls,val,badge){return`<div style="display:flex;align-items:center;gap:12px;padding:12px;background:white;border:1px solid var(--border);border-radius:8px;margin-bottom:8px"><span class="class-badge ${badge}" style="white-space:nowrap">${cls}</span><span style="font-size:13px;font-weight:500;color:var(--text)">${val}</span></div>`}
+function rq(label,val){return val?`<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text3)">${label}</span><span style="font-weight:500;color:var(--text);max-width:60%;text-align:right">${val}</span></div>`:``}
+function rp(label,val){return`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text2);font-weight:500">${label}</span><span style="color:var(--text);max-width:60%;text-align:right">${val}</span></div>`}
+
+window.mTab = function(btn,id){
+  document.querySelectorAll('#modal-content .tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#modal-content .tab-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+};
+window.closeModal = ()=>document.getElementById('modal-overlay').classList.remove('open');
+window.closeMif = e=>{if(e.target===document.getElementById('modal-overlay'))closeModal()};
+
+// ══ BAGGAGE ROUTE SWITCH ══
+window.switchRoute = function(r,btn){
+  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('bag-domestic').style.display = r==='domestic'?'block':'none';
+  document.getElementById('bag-international').style.display = r==='international'?'block':'none';
+};
+
+// ══ COMPARE TABLE ══
+const COMPARE_ROWS = [
+  {label:'✈ โบนัสไมล์สะสม',        basic:'—',       silver:'+5%',   gold:'+10%',   plat:'+20%',      hl:true},
+  {label:'🏛 การเข้าพักเลานจ์รับรอง', basic:'—',       silver:'SA Silver (จำกัด)',gold:'Royal Silk Lounge',plat:'Royal First Lounge',hl:true},
+  {label:'⬆️ บริการอัปเกรดชั้นโดยสารฟรี',basic:'—',   silver:'—',      gold:'ฟรี 1 ไปกลับ/ปี',plat:'ไม่จำกัด (ใช้ไมล์ 50K)',hl:true},
+  {label:'🎁 ไมล์โบนัสแสดงความยินดี',basic:'สมัครใหม่ฟรี 2,500',silver:'5,000 ต่ออายุ',gold:'5,000 ต่ออายุ',plat:'10,000 ไมล์พิเศษ',   hl:false},
+  {label:'🧳 สัมภาระต่างประเทศ (First)',basic:'—',   silver:'+1ชิ้น (23KG)',gold:'+1ชิ้น (32KG)',plat:'+2ชิ้น (32KG/ชิ้น)',hl:true},
+  {label:'🧳 สัมภาระต่างประเทศ (Silk)',basic:'—',    silver:'+1ชิ้น (23KG)',gold:'+1ชิ้น (32KG)',plat:'+2ชิ้น (32KG/ชิ้น)',hl:true},
+  {label:'🧳 สัมภาระต่างประเทศ (Eco)',basic:'—',     silver:'+1ชิ้น (23KG)',gold:'+1ชิ้น (23KG)',plat:'+2ชิ้น (23KG/ชิ้น)',hl:true},
+  {label:'🧳 สัมภาระในประเทศ (Silk)',basic:'—',     silver:'—',       gold:'+1ชิ้น (52KG)',plat:'+2ชิ้น (52KG/ชิ้น)',hl:false},
+  {label:'🧳 สัมภาระในประเทศ (Eco)', basic:'—',     silver:'+1ชิ้น (23KG)',gold:'+1ชิ้น (23KG)',plat:'+2ชิ้น (23KG/ชิ้น)',hl:false},
+  {label:'🚀 เคาน์เตอร์ตรวจเอกสารพิเศษ', basic:'—',       silver:'—',       gold:'✓ เช็คอินเลนพิเศษ', plat:'มี Platinum Desk',hl:false},
+  {label:'🚀 ขึ้นเครื่องลำดับแรกสุด', basic:'—',       silver:'—',       gold:'✓ มีสิทธิ์นำหน้า',       plat:'✓ แน่นอน',   hl:false},
+  {label:'📋 ตราสัญลักษณ์ Star Alliance',basic:'—',   silver:'Silver',   gold:'Gold',  plat:'Gold',   hl:false},
+  {label:'🚦 ความสำคัญในลิสต์รอที่นั่ง', basic:'—',       silver:'ให้สิทธิ์ SA รอ',  gold:'สิทธิหลักทั่วไป',plat:'ความสำคัญขั้นสูงสุด',  hl:false},
+  {label:'🛂 พาสตรวจอิมมิเกรชั่นติดสปีด',basic:'—',    silver:'—',       gold:'—',       plat:'ที่สุวรรณภูมิ (อินเตอร์)',hl:false},
+  {label:'⏳ ห้วงเวลาหมดอายุของไมล์',    basic:'3 ปีเต็ม', silver:'3 ปีเต็ม', gold:'3 ปีเต็ม', plat:'ไม่มี (ถ้ายังถือสถานะ)',hl:false},
+];
+
+document.getElementById('compare-rows').innerHTML = COMPARE_ROWS.map(row=>`
+  <div class="compare-row">
+    <div class="cr-label">${row.label}</div>
+    <div class="cr-cell">${row.basic}</div>
+    <div class="cr-cell">${row.silver}</div>
+    <div class="cr-cell ${row.hl?'hl':''}">${row.gold}</div>
+    <div class="cr-cell ${row.hl?'hl':''}" style="font-weight:600;color:var(--purple)">${row.plat}</div>
+  </div>`).join('');
+
+// ══ CHARTS ══
+Chart.defaults.font.family = "'Prompt', sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#4A3558';
+
+const tooltipDef = {
+  backgroundColor:'#2D1F3D', borderColor:'rgba(200,146,42,.35)',
+  borderWidth:1, titleColor:'#FDF9F3', bodyColor:'#C8A0D8',
+  padding:12, cornerRadius:6
+};
+
+// Tier miles bar
+new Chart(document.getElementById('chartTierMiles'),{
+  type:'bar',
+  data:{
+    labels:['Basic (0)','Silver (10K)','Gold (50K)','Platinum (80K)'],
+    datasets:[{
+      data:[0,10000,50000,80000],
+      backgroundColor:['#6B7280AA','#8A9BAEAA','#C8922AAA','#4B2882AA'],
+      borderColor:['#6B7280','#8A9BAE','#C8922A','#4B2882'],
+      borderWidth:1.5,borderRadius:5
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{...tooltipDef,callbacks:{label:c=>`${c.raw.toLocaleString()} ไมล์`}}},
+    scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>v>=1000?v/1000+'K':v}}}
+  }
+});
+
+// Bonus % doughnut
+new Chart(document.getElementById('chartBonus'),{
+  type:'doughnut',
+  data:{
+    labels:['Basic (+0%)','Silver (+5%)','Gold (+10%)','Platinum (+20%)'],
+    datasets:[{
+      data:[1,5,10,20],
+      backgroundColor:['#6B728055','#8A9BAE88','#C8922A88','#4B288288'],
+      borderColor:['#6B7280','#8A9BAE','#C8922A','#4B2882'],
+      borderWidth:1.5,hoverOffset:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,cutout:'65%',
+    plugins:{
+      legend:{position:'bottom',labels:{boxWidth:12,padding:12}},
+      tooltip:{...tooltipDef,callbacks:{label:c=>`${c.label}: โบนัสเพิ่ม ${c.raw}%`}}
+    }
+  }
+});
+
+// Baggage bar
+new Chart(document.getElementById('chartBag'),{
+  type:'bar',
+  data:{
+    labels:['First (F/A/P)','First (O)','Royal Silk','Prem Eco +','Prem Eco','Economy พิเศษ','Economy ทั่วไป'],
+    datasets:[
+      {label:'สิทธิ์ชิ้นปกติพื้นฐาน',data:[3,2,2,2,2,2,1],backgroundColor:'rgba(75,40,130,.25)',borderColor:'rgba(75,40,130,.6)',borderWidth:1,borderRadius:3},
+      {label:'สิทธิ์Platinumเพิ่ม',data:[2,2,2,2,2,2,2],backgroundColor:'rgba(200,146,42,.4)',borderColor:'#C8922A',borderWidth:1,borderRadius:3},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'bottom',labels:{boxWidth:12,padding:10}},
+      tooltip:{...tooltipDef,callbacks:{label:c=>`${c.dataset.label}: ${c.raw} ชิ้น`}}
+    },
+    scales:{
+      x:{stacked:false,grid:{display:false},ticks:{maxRotation:40,font:{size:10}}},
+      y:{ticks:{stepSize:1}}
+    }
+  }
+});
+
+window.goto = id => document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+</script>
+</body>
+</html>

@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Orchid Plus — Benefits & Baggage Guide 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --purple:    #4B2882;
+  --purple-d:  #321858;
+  --purple-l:  #6B44A8;
+  --purple-xl: #EDE6F8;
+  --gold:      #C8922A;
+  --gold-d:    #9A6E1A;
+  --gold-l:    #E8B84B;
+  --gold-xl:   #FDF3DC;
+  --magenta:   #A8174A;
+  --magenta-l: #C83468;
+  --magenta-xl:#FCEDF3;
+  --silver:    #8A9BAE;
+  --silver-l:  #B0C0CC;
+  --silver-xl: #EEF2F5;
+  --dark:      #1A1018;
+  --mid:       #2D1F3D;
+  --body:      #F5F2EF;
+  --card:      #FFFFFF;
+  --text:      #1A1018;
+  --text2:     #4A3558;
+  --text3:     #8B7A9A;
+  --border:    rgba(75,40,130,0.10);
+  --shadow:    0 4px 24px rgba(75,40,130,0.10);
+
+  /* tier colors */
+  --platinum:  #4B2882;
+  --t-gold:    #C8922A;
+  --t-silver:  #8A9BAE;
+  --t-basic:   #6B7280;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--body);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden}
+
+/* ════ HERO ════ */
+.hero{
+  background:linear-gradient(135deg,#1A1018 0%,#2D1F3D 50%,#4B2882 100%);
+  position:relative;overflow:hidden;min-height:100vh;
+  display:flex;flex-direction:column;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 90% 40%,rgba(200,146,42,.20),transparent 65%),
+             radial-gradient(ellipse 40% 50% at 5%  90%,rgba(168,23,74,.12),transparent 60%);
+}
+.hero-grain{
+  position:absolute;inset:0;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;
+}
+
+/* NAV */
+.nav{
+  position:relative;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 52px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-brand{display:flex;align-items:center;gap:14px}
+.nav-gem{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;box-shadow:0 4px 18px rgba(200,146,42,.45);
+  font-weight:700;color:var(--dark);letter-spacing:-1px;
+  font-family:'Playfair Display',serif;
+}
+.nav-title{font-family:'Playfair Display',serif;font-size:18px;color:#fff;letter-spacing:.3px}
+.nav-sub{font-size:10px;color:rgba(255,255,255,.38);letter-spacing:2.5px;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.nav-pills{display:flex;gap:6px}
+.npill{
+  padding:6px 16px;border-radius:20px;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.55);background:rgba(255,255,255,.05);
+  cursor:pointer;transition:all .2s;font-family:'JetBrains Mono',monospace;
+}
+.npill:hover{background:rgba(200,146,42,.2);border-color:var(--gold);color:var(--gold)}
+.npill.active{background:var(--gold);border-color:var(--gold);color:var(--dark);font-weight:600}
+
+/* HERO BODY */
+.hero-body{
+  flex:1;position:relative;z-index:10;
+  display:flex;align-items:center;
+  padding:60px 52px 80px;gap:60px;
+}
+.hero-left{flex:1}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(200,146,42,.14);border:1px solid rgba(200,146,42,.35);
+  padding:6px 16px;border-radius:20px;
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;font-family:'JetBrains Mono',monospace;
+}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,6vw,84px);font-weight:400;line-height:.95;
+  color:#fff;letter-spacing:-2px;margin-bottom:8px;
+}
+.hero-h1 em{font-style:italic;color:var(--gold-l)}
+.hero-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(16px,2.5vw,26px);font-weight:300;
+  color:rgba(255,255,255,.45);letter-spacing:2px;margin-bottom:36px;
+}
+.hero-desc{
+  font-size:14px;color:rgba(255,255,255,.55);line-height:1.8;
+  max-width:500px;margin-bottom:40px;
+}
+.hero-kpis{display:flex;gap:36px;margin-bottom:44px}
+.hkpi{border-left:2px solid var(--gold);padding-left:16px}
+.hkpi-v{font-family:'Playfair Display',serif;font-size:38px;color:#fff;line-height:1}
+.hkpi-l{font-size:10px;color:rgba(255,255,255,.38);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.hero-btns{display:flex;gap:12px}
+.btn-gold{
+  padding:13px 30px;border-radius:4px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:var(--dark);font-weight:700;font-size:12px;letter-spacing:1.5px;
+  text-transform:uppercase;border:none;cursor:pointer;
+  box-shadow:0 4px 18px rgba(200,146,42,.4);transition:all .25s;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,146,42,.5)}
+.btn-outline{
+  padding:13px 30px;border-radius:4px;background:transparent;
+  color:rgba(255,255,255,.65);font-size:12px;font-weight:500;letter-spacing:1.5px;
+  text-transform:uppercase;border:1px solid rgba(255,255,255,.22);cursor:pointer;transition:all .25s;
+}
+.btn-outline:hover{border-color:#fff;color:#fff}
+
+/* HERO RIGHT — tier cards */
+.hero-right{
+  display:flex;flex-direction:column;gap:12px;
+  min-width:300px;max-width:320px;
+}
+.tier-preview{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;padding:16px 18px;
+  display:flex;align-items:center;gap:14px;
+  transition:all .3s;cursor:pointer;
+}
+.tier-preview:hover{background:rgba(255,255,255,.13);transform:translateX(4px)}
+.tp-gem{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.tp-name{font-size:14px;font-weight:600;color:#fff}
+.tp-miles{font-size:11px;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace;margin-top:2px}
+.tp-arrow{margin-left:auto;color:rgba(255,255,255,.25);font-size:18px}
+
+/* ════ SECTION ════ */
+.section{padding:72px 52px}
+.section-alt{background:#fff}
+.sec-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-family:'JetBrains Mono',monospace;margin-bottom:8px}
+.sec-h{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,46px);font-weight:400;color:var(--dark);margin-bottom:10px;line-height:1.1}
+.sec-sub{font-size:13px;color:var(--text3);max-width:520px;line-height:1.8}
+.sec-hd{margin-bottom:48px}
+
+/* ════ TIER CARDS ════ */
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+
+.tier-card{
+  border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:all .3s;cursor:pointer;position:relative;
+}
+.tier-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(75,40,130,.18)}
+
+.tc-header{padding:28px 26px 24px;position:relative;overflow:hidden}
+.tc-header::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--tc-a),var(--tc-b))}
+.tc-header-content{position:relative;z-index:2}
+.tc-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+  padding:4px 12px;border-radius:20px;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.85);font-family:'JetBrains Mono',monospace;
+  margin-bottom:14px;
+}
+.tc-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:#fff;line-height:1;margin-bottom:6px}
+.tc-miles{font-size:11px;color:rgba(255,255,255,.55);font-family:'JetBrains Mono',monospace;letter-spacing:.5px}
+.tc-gem-bg{
+  position:absolute;right:-20px;top:-20px;
+  font-size:120px;opacity:.1;line-height:1;pointer-events:none;z-index:1;
+}
+
+.tc-body{background:var(--card);padding:24px 26px}
+.tc-benefit{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:9px 0;border-bottom:1px solid rgba(75,40,130,.06);
+  font-size:13px;
+}
+.tc-benefit:last-child{border-bottom:none}
+.tc-bicon{font-size:16px;flex-shrink:0;margin-top:1px}
+.tc-btext{color:var(--text2);line-height:1.5}
+.tc-btext strong{color:var(--text);font-weight:600}
+
+.tc-footer{
+  background:var(--tc-xl,#f8f4fe);
+  padding:14px 26px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--border);
+}
+.tc-more-btn{
+  padding:6px 16px;border-radius:4px;
+  background:transparent;border:1px solid var(--tc-a,var(--purple));
+  color:var(--tc-a,var(--purple));font-size:11px;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;
+}
+.tc-more-btn:hover{background:var(--tc-a,var(--purple));color:#fff}
+.tc-total{font-size:12px;color:var(--text3)}
+.tc-total strong{color:var(--text);font-family:'JetBrains Mono',monospace}
+
+/* ════ BAGGAGE SECTION ════ */
+.route-tabs{display:flex;gap:6px;margin-bottom:36px;flex-wrap:wrap}
+.rtab{
+  padding:10px 24px;border-radius:4px;
+  font-size:12px;letter-spacing:.5px;border:1px solid var(--border);
+  background:transparent;color:var(--text2);cursor:pointer;transition:all .2s;
+}
+.rtab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.rtab:hover:not(.active){border-color:var(--purple);color:var(--purple)}
+
+.baggage-table-wrap{border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+
+.bag-table{width:100%;border-collapse:collapse;background:var(--card)}
+
+.bag-th-class{
+  background:var(--dark);color:#fff;
+  padding:14px 20px;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  font-family:'JetBrains Mono',monospace;font-weight:500;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+
+.bag-th-tier{
+  padding:10px 16px;text-align:center;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  font-family:'JetBrains Mono',monospace;font-weight:600;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+
+.bag-td-class{
+  padding:16px 20px;
+  border-bottom:1px solid rgba(75,40,130,.07);
+  border-right:1px solid rgba(75,40,130,.07);
+  vertical-align:middle;
+}
+
+.bag-td{
+  padding:14px 16px;text-align:center;
+  border-bottom:1px solid rgba(75,40,130,.07);
+  border-right:1px solid rgba(75,40,130,.07);
+  vertical-align:middle;
+}
+.bag-td:last-child{border-right:none}
+
+.class-badge{
+  display:inline-block;padding:4px 12px;border-radius:3px;
+  font-size:11px;font-weight:600;letter-spacing:.5px;
+  font-family:'JetBrains Mono',monospace;
+}
+.class-first{background:rgba(200,146,42,.12);color:var(--gold-d);border:1px solid rgba(200,146,42,.25)}
+.class-silk{background:rgba(75,40,130,.10);color:var(--purple);border:1px solid rgba(75,40,130,.2)}
+.class-premplus{background:rgba(168,23,74,.1);color:var(--magenta);border:1px solid rgba(168,23,74,.2)}
+.class-prem{background:rgba(45,106,143,.1);color:#1F5C80;border:1px solid rgba(45,106,143,.2)}
+.class-eco{background:rgba(107,114,128,.08);color:#374151;border:1px solid rgba(107,114,128,.15)}
+
+.normal-allow{font-size:12px;color:var(--text3);line-height:1.5}
+.normal-allow strong{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text2);font-weight:600}
+
+/* Baggage pills */
+.bag-pill-wrap{display:flex;flex-direction:column;gap:4px;align-items:center}
+.bag-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:20px;
+  font-size:11px;font-weight:600;font-family:'JetBrains Mono',monospace;
+  white-space:nowrap;
+}
+.bp-plat{background:rgba(75,40,130,.12);color:var(--purple);border:1px solid rgba(75,40,130,.2)}
+.bp-gold{background:rgba(200,146,42,.14);color:var(--gold-d);border:1px solid rgba(200,146,42,.25)}
+.bp-silver{background:rgba(138,155,174,.15);color:#4A6070;border:1px solid rgba(138,155,174,.3)}
+.bp-none{color:var(--text3);font-size:13px}
+.bag-note{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* Luggage emoji stack */
+.luggage-vis{display:flex;justify-content:center;gap:3px;margin-bottom:4px;font-size:20px;flex-wrap:wrap}
+
+/* ════ EARNING SECTION ════ */
+.earn-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.earn-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.earn-card-head{
+  padding:18px 22px 14px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.earn-card-icon{
+  width:36px;height:36px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+.earn-card-title{font-size:13px;font-weight:600;color:var(--text)}
+.earn-card-sub{font-size:11px;color:var(--text3)}
+.earn-table{width:100%;border-collapse:collapse}
+.earn-tr{border-bottom:1px solid rgba(75,40,130,.06)}
+.earn-tr:last-child{border-bottom:none}
+.earn-td{padding:10px 22px;font-size:12px;color:var(--text2)}
+.earn-td:last-child{text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--purple)}
+
+/* ════ TIER QUALIFICATION ════ */
+.qual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+
+.qual-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.qual-head{
+  padding:20px 22px;
+  background:linear-gradient(135deg,var(--qc-a),var(--qc-b));
+  position:relative;overflow:hidden;
+}
+.qual-head-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);font-family:'JetBrains Mono',monospace;margin-bottom:6px}
+.qual-head-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#fff}
+.qual-head-bg{position:absolute;right:-10px;top:-10px;font-size:80px;opacity:.1;pointer-events:none}
+.qual-body{padding:20px 22px}
+.qual-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(75,40,130,.06);font-size:12px}
+.qual-row:last-child{border-bottom:none}
+.qual-key{color:var(--text3)}
+.qual-val{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text)}
+.qual-divider{font-size:10px;text-align:center;color:var(--text3);padding:5px;letter-spacing:1px}
+
+/* ════ COMPARE TOOL ════ */
+.compare-wrap{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+}
+
+.compare-head{
+  background:linear-gradient(135deg,var(--purple-d),var(--purple));
+  padding:22px 28px;
+  display:grid;grid-template-columns:200px repeat(4,1fr);gap:0;
+  align-items:center;
+}
+.ch-tier{
+  text-align:center;padding:8px 12px;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.7);
+  font-family:'JetBrains Mono',monospace;
+}
+.ch-tier.highlight{
+  background:rgba(200,146,42,.2);border-radius:6px;color:var(--gold-l);
+  border:1px solid rgba(200,146,42,.35);
+}
+.ch-empty{color:rgba(255,255,255,.3);font-size:11px;font-family:'JetBrains Mono',monospace}
+
+.compare-row{
+  display:grid;grid-template-columns:200px repeat(4,1fr);
+  border-bottom:1px solid rgba(75,40,130,.07);
+  transition:background .15s;
+}
+.compare-row:last-child{border-bottom:none}
+.compare-row:hover{background:rgba(75,40,130,.03)}
+
+.cr-label{
+  padding:14px 22px;font-size:12px;font-weight:600;color:var(--text2);
+  display:flex;align-items:center;gap:8px;
+  background:rgba(75,40,130,.02);border-right:1px solid var(--border);
+}
+.cr-cell{
+  padding:14px 12px;text-align:center;
+  font-size:12px;color:var(--text2);
+  border-right:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+}
+.cr-cell:last-child{border-right:none}
+.cr-cell.hl{background:rgba(200,146,42,.04)}
+
+.check{color:#16A34A;font-size:16px}
+.cross{color:#D1D5DB;font-size:16px}
+.partial{color:var(--gold);font-size:14px}
+
+/* ════ REDEMPTION SECTION ════ */
+.redeem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.redeem-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:22px;text-align:center;box-shadow:var(--shadow);
+  transition:all .25s;cursor:default;
+}
+.redeem-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(75,40,130,.15);border-color:var(--purple)}
+.rc-icon{font-size:36px;margin-bottom:12px}
+.rc-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+.rc-desc{font-size:12px;color:var(--text3);line-height:1.6}
+.rc-miles{
+  margin-top:12px;display:inline-block;
+  padding:4px 14px;border-radius:20px;
+  background:var(--purple-xl);color:var(--purple);
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+}
+
+/* ════ CHART BOXES ════ */
+.chart-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-bottom:24px}
+.cbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+.cbox.span2{grid-column:span 2}
+.cbox-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);font-family:'JetBrains Mono',monospace;margin-bottom:4px;font-weight:600}
+.cbox-sub{font-size:12px;color:var(--text3);margin-bottom:16px}
+.ch-wrap{position:relative;height:200px}
+.ch-wrap.tall{height:260px}
+
+/* ════ NOTES ════ */
+.note-box{
+  background:rgba(200,146,42,.07);border:1px solid rgba(200,146,42,.25);
+  border-radius:8px;padding:14px 18px;
+  font-size:12px;color:var(--text2);line-height:1.7;
+  margin-top:20px;display:flex;gap:10px;align-items:flex-start;
+}
+.note-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* ════ MODAL ════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(26,16,24,.82);
+  backdrop-filter:blur(8px);z-index:1000;
+  display:none;align-items:flex-start;justify-content:center;
+  padding:40px 20px;overflow-y:auto;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--body);width:100%;max-width:800px;
+  border-radius:14px;overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.5);
+  animation:mIn .3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes mIn{from{opacity:0;transform:scale(.93) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+.modal-hd{
+  padding:32px 36px 28px;position:relative;overflow:hidden;
+}
+.modal-close{
+  position:absolute;top:18px;right:20px;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);
+  color:#fff;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:5;
+}
+.modal-close:hover{background:rgba(255,255,255,.25)}
+.modal-bd{padding:28px 36px}
+
+/* TABS */
+.tabs-row{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:28px}
+.tab-btn{
+  padding:10px 22px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;
+  cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-2px;
+  transition:all .2s;
+}
+.tab-btn.active{color:var(--purple);border-bottom-color:var(--purple);font-weight:600}
+
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* FOOTER */
+.footer{
+  background:var(--dark);padding:36px 52px;text-align:center;
+}
+.footer-logo{font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-bottom:6px}
+.footer-sub{font-size:11px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav,.section,.hero-body,.hero-right{padding-left:20px;padding-right:20px}
+  .hero-body{flex-direction:column;gap:32px}
+  .hero-right{max-width:100%;min-width:0}
+  .earn-grid,.chart-row{grid-template-columns:1fr}
+  .cbox.span2{grid-column:span 1}
+  .compare-head,.compare-row{grid-template-columns:120px repeat(4,1fr)}
+  .modal-bd,.modal-hd{padding:20px}
+}
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.tier-card{animation:fadeUp .4s ease both}
+.tier-card:nth-child(1){animation-delay:.05s}
+.tier-card:nth-child(2){animation-delay:.12s}
+.tier-card:nth-child(3){animation-delay:.19s}
+.tier-card:nth-child(4){animation-delay:.26s}
+</style>
+</head>
+<body>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-grain"></div>
+
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-gem">ROP</div>
+      <div>
+        <div class="nav-title">Royal Orchid Plus</div>
+        <div class="nav-sub">Benefits & Baggage Guide 2026</div>
+      </div>
+    </div>
+    <div class="nav-pills">
+      <button class="npill active" onclick="goto('tiers')">Tiers</button>
+      <button class="npill" onclick="goto('baggage')">Baggage</button>
+      <button class="npill" onclick="goto('earning')">Earning</button>
+      <button class="npill" onclick="goto('compare')">Compare</button>
+    </div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="hero-eyebrow">✦ Updated March 2, 2026 · Piece Concept</div>
+      <div class="hero-h1">Royal <em>Orchid</em><br>Plus</div>
+      <div class="hero-h2">Thai Airways Loyalty Program</div>
+      <p class="hero-desc">
+        From March 2, 2026, THAI has refreshed ROP member benefits under the
+        <strong style="color:rgba(255,255,255,.8)">Piece Concept</strong> — Platinum, Gold, and Silver
+        members now enjoy additional baggage allowance by piece, offering greater flexibility
+        on both domestic and international flights.
+      </p>
+      <div class="hero-kpis">
+        <div class="hkpi"><div class="hkpi-v">4</div><div class="hkpi-l">Status Tiers</div></div>
+        <div class="hkpi"><div class="hkpi-v">26</div><div class="hkpi-l">Star Alliance Partners</div></div>
+        <div class="hkpi"><div class="hkpi-v">3yr</div><div class="hkpi-l">Mile Validity</div></div>
+        <div class="hkpi"><div class="hkpi-v">32kg</div><div class="hkpi-l">Max per Piece</div></div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="goto('tiers')">Explore Benefits</button>
+        <button class="btn-outline" onclick="goto('baggage')">Baggage Guide</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="tier-preview" onclick="openTierModal('platinum')">
+        <div class="tp-gem" style="background:linear-gradient(135deg,#4B2882,#6B44A8)">💎</div>
+        <div>
+          <div class="tp-name">Platinum</div>
+          <div class="tp-miles">80,000 tier miles × 2 consecutive yrs</div>
+        </div>
+        <div class="tp-arrow">›</div>
+      </div>
+      <div class="tier-preview" onclick="openTierModal('gold')">
+        <div class="tp-gem" style="background:linear-gradient(135deg,#C8922A,#E8B84B)">🥇</div>
+        <div>
+          <div class="tp-name">Gold</div>
+          <div class="tp-miles">50,000 miles / 40 intl sectors · 12 mo</div>
+        </div>
+        <div class="tp-arrow">›</div>
+      </div>
+      <div class="tier-preview" onclick="openTierModal('silver')">
+        <div class="tp-gem" style="background:linear-gradient(135deg,#7A8DA0,#A0B0C0)">🥈</div>
+        <div>
+          <div class="tp-name">Silver</div>
+          <div class="tp-miles">10,000 qualifying miles · 12 mo</div>
+        </div>
+        <div class="tp-arrow">›</div>
+      </div>
+      <div class="tier-preview" onclick="openTierModal('basic')">
+        <div class="tp-gem" style="background:linear-gradient(135deg,#4A5568,#6B7280)">🌸</div>
+        <div>
+          <div class="tp-name">Basic Member</div>
+          <div class="tp-miles">Free enrolment · thaiairways.com</div>
+        </div>
+        <div class="tp-arrow">›</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TIER CARDS ════ -->
+<section class="section" id="tiers">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Membership Tiers</div>
+    <h2 class="sec-h">Four Levels of<br>Privilege</h2>
+    <p class="sec-sub">Each tier unlocks a richer travel experience. Click any card for the complete benefit breakdown including lounge access, upgrade policy, and more.</p>
+  </div>
+
+  <div class="tier-grid">
+    <!-- PLATINUM -->
+    <div class="tier-card" onclick="openTierModal('platinum')"
+         style="--tc-a:#321858;--tc-b:#4B2882;--tc-xl:#EDE6F8">
+      <div class="tc-header">
+        <div class="tc-gem-bg">💎</div>
+        <div class="tc-header-content">
+          <div class="tc-badge">✦ Elite Status</div>
+          <div class="tc-title">Platinum</div>
+          <div class="tc-miles">80,000 tier miles · 2 consecutive 12-month periods · THAI F/C only</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-benefit"><span class="tc-bicon">✈</span><div class="tc-btext"><strong>Bonus Miles:</strong> +20% on all THAI flights</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🏛</span><div class="tc-btext"><strong>Lounge:</strong> Royal First lounges worldwide + 1 guest</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🧳</span><div class="tc-btext"><strong>Baggage:</strong> Up to +2 pcs (32kg/pc) extra intl</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">⬆️</span><div class="tc-btext"><strong>Upgrades:</strong> Complimentary + unlimited at 50K miles</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🚀</span><div class="tc-btext"><strong>Priority:</strong> Check-in · Fast-track · Immigration</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🎁</span><div class="tc-btext"><strong>Tier Bonus:</strong> 10,000 miles on attainment</div></div>
+      </div>
+      <div class="tc-footer" style="background:var(--purple-xl)">
+        <span class="tc-total">Star Alliance: <strong>Gold</strong></span>
+        <button class="tc-more-btn" style="border-color:var(--purple);color:var(--purple)">Full Details →</button>
+      </div>
+    </div>
+
+    <!-- GOLD -->
+    <div class="tier-card" onclick="openTierModal('gold')"
+         style="--tc-a:#9A6E1A;--tc-b:#C8922A;--tc-xl:#FDF3DC">
+      <div class="tc-header">
+        <div class="tc-gem-bg">🥇</div>
+        <div class="tc-header-content">
+          <div class="tc-badge">✦ Premium Status</div>
+          <div class="tc-title">Gold</div>
+          <div class="tc-miles">50,000 qualifying miles / 40 intl sectors · 12 months</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-benefit"><span class="tc-bicon">✈</span><div class="tc-btext"><strong>Bonus Miles:</strong> +10% on eligible THAI flights</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🏛</span><div class="tc-btext"><strong>Lounge:</strong> Royal Silk lounges worldwide + 1 guest</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🧳</span><div class="tc-btext"><strong>Baggage:</strong> +1 pc (32kg) extra international</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">⬆️</span><div class="tc-btext"><strong>Upgrades:</strong> 1 complimentary round-trip upgrade</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🚀</span><div class="tc-btext"><strong>Priority:</strong> Check-in · Boarding · Waitlist</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🎁</span><div class="tc-btext"><strong>Status Bonus:</strong> 5,000 miles on attainment/retain</div></div>
+      </div>
+      <div class="tc-footer" style="background:var(--gold-xl)">
+        <span class="tc-total">Star Alliance: <strong>Gold</strong></span>
+        <button class="tc-more-btn" style="border-color:var(--gold-d);color:var(--gold-d)">Full Details →</button>
+      </div>
+    </div>
+
+    <!-- SILVER -->
+    <div class="tier-card" onclick="openTierModal('silver')"
+         style="--tc-a:#5A6978;--tc-b:#8A9BAE;--tc-xl:#EEF2F5">
+      <div class="tc-header">
+        <div class="tc-gem-bg">🥈</div>
+        <div class="tc-header-content">
+          <div class="tc-badge">✦ Entry Elite</div>
+          <div class="tc-title">Silver</div>
+          <div class="tc-miles">10,000 qualifying miles · 12 months  |  15,000 · 24 months</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-benefit"><span class="tc-bicon">✈</span><div class="tc-btext"><strong>Bonus Miles:</strong> +5% on eligible THAI flights</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🏛</span><div class="tc-btext"><strong>Lounge:</strong> Star Alliance Silver lounges (paid tickets)</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🧳</span><div class="tc-btext"><strong>Baggage:</strong> +1 pc (23kg) international only</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🎯</span><div class="tc-btext"><strong>Priority:</strong> Reservation wait-listing on SA flights</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🎁</span><div class="tc-btext"><strong>Status Bonus:</strong> 5,000 miles on attainment/retain</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">⚠️</span><div class="tc-btext"><strong>Note:</strong> Not entitled to additional domestic baggage</div></div>
+      </div>
+      <div class="tc-footer" style="background:var(--silver-xl)">
+        <span class="tc-total">Star Alliance: <strong>Silver</strong></span>
+        <button class="tc-more-btn" style="border-color:#5A6978;color:#5A6978">Full Details →</button>
+      </div>
+    </div>
+
+    <!-- BASIC -->
+    <div class="tier-card" onclick="openTierModal('basic')"
+         style="--tc-a:#374151;--tc-b:#6B7280;--tc-xl:#F9FAFB">
+      <div class="tc-header">
+        <div class="tc-gem-bg">🌸</div>
+        <div class="tc-header-content">
+          <div class="tc-badge">✦ Free Enrolment</div>
+          <div class="tc-title">Basic</div>
+          <div class="tc-miles">Open to any person aged 2+ · Free to join at thaiairways.com</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-benefit"><span class="tc-bicon">✈</span><div class="tc-btext"><strong>Earn Miles:</strong> Accrual on THAI & Star Alliance</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🎟</span><div class="tc-btext"><strong>Redeem:</strong> Flights, upgrades, hotels, car rentals</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">💳</span><div class="tc-btext"><strong>Partners:</strong> Credit cards, hotels, dining, lifestyle</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">🎁</span><div class="tc-btext"><strong>Welcome:</strong> 2,500 First Flight Bonus miles</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">⏳</span><div class="tc-btext"><strong>Miles Valid:</strong> 3 years (quarterly expiry)</div></div>
+        <div class="tc-benefit"><span class="tc-bicon">📋</span><div class="tc-btext"><strong>Offers:</strong> Exclusive special member promotions</div></div>
+      </div>
+      <div class="tc-footer" style="background:#F9FAFB">
+        <span class="tc-total">Star Alliance: <strong>Basic</strong></span>
+        <button class="tc-more-btn" style="border-color:#6B7280;color:#6B7280">Full Details →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ BAGGAGE SECTION ════ -->
+<section class="section section-alt" id="baggage">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Additional Baggage · Piece Concept (from 2 March 2026)</div>
+    <h2 class="sec-h">Baggage Allowance<br>by Class & Tier</h2>
+    <p class="sec-sub">All Platinum, Gold and Silver members receive additional baggage under the Piece Concept. Allowances vary by route type and booking class.</p>
+  </div>
+
+  <div class="route-tabs">
+    <button class="rtab active" onclick="switchRoute('domestic',this)">🇹🇭 Domestic Flights</button>
+    <button class="rtab" onclick="switchRoute('international',this)">🌏 International Flights</button>
+  </div>
+
+  <!-- DOMESTIC TABLE -->
+  <div id="bag-domestic">
+    <div class="baggage-table-wrap">
+      <table class="bag-table">
+        <thead>
+          <tr>
+            <th class="bag-th-class" style="width:220px">Class of Service<br><span style="font-weight:300;font-size:9px">(Normal Allowance)</span></th>
+            <th class="bag-th-class" style="background:#1A1018;text-align:center;padding:14px;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace" colspan="3">
+              Additional Baggage for Royal Orchid Plus Members
+            </th>
+          </tr>
+          <tr>
+            <td class="bag-td-class" style="background:#F5F2EF"></td>
+            <th class="bag-th-tier" style="background:#4B2882">💎 PLATINUM</th>
+            <th class="bag-th-tier" style="background:#C8922A">🥇 GOLD</th>
+            <th class="bag-th-tier" style="background:#8A9BAE;border-right:none">🥈 SILVER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Royal Silk Domestic -->
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-silk">Royal Silk</span></div>
+              <div class="normal-allow">C / D / J / Z / I<br><strong>1 PC (32 KGS)</strong></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-plat">+2 PCS · 52 KGS/PC</span>
+              </div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-gold">+1 PC · 52 KGS/PC</span>
+              </div>
+            </td>
+            <td class="bag-td">
+              <div style="font-size:22px;color:#D1D5DB;text-align:center">—</div>
+              <div class="bag-note" style="text-align:center">Not entitled</div>
+            </td>
+          </tr>
+          <!-- Premium Economy Domestic -->
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-prem">Premium Economy</span></div>
+              <div class="normal-allow">U / E<br><strong>1 PC (23 KGS)</strong></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-plat">+2 PCS · 23 KGS/PC</span>
+              </div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-gold">+1 PC · 23 KGS/PC</span>
+              </div>
+            </td>
+            <td class="bag-td">
+              <div style="font-size:22px;color:#D1D5DB;text-align:center">—</div>
+              <div class="bag-note" style="text-align:center">Not entitled</div>
+            </td>
+          </tr>
+          <!-- Economy Domestic -->
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-eco">Economy (All Codes)</span></div>
+              <div class="normal-allow">All booking class codes<br><strong>1 PC (23 KGS)</strong></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-plat">+2 PCS · 23 KGS/PC</span>
+              </div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-gold">+1 PC · 23 KGS/PC</span>
+              </div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-silver">+1 PC · 23 KGS/PC</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <span class="note-icon">⚠️</span>
+      <span>* <strong>Silver members are not entitled</strong> to additional baggage on Royal Silk or Premium Economy domestic flights — only Economy class domestic baggage applies to Silver tier.</span>
+    </div>
+  </div>
+
+  <!-- INTERNATIONAL TABLE -->
+  <div id="bag-international" style="display:none">
+    <div class="baggage-table-wrap">
+      <table class="bag-table">
+        <thead>
+          <tr>
+            <th class="bag-th-class" style="width:230px">Class of Service<br><span style="font-weight:300;font-size:9px">(Normal Allowance)</span></th>
+            <th class="bag-th-class" style="background:#1A1018;text-align:center;padding:14px;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace" colspan="3">
+              Additional Baggage for Royal Orchid Plus Members
+            </th>
+          </tr>
+          <tr>
+            <td class="bag-td-class" style="background:#F5F2EF"></td>
+            <th class="bag-th-tier" style="background:#4B2882">💎 PLATINUM</th>
+            <th class="bag-th-tier" style="background:#C8922A">🥇 GOLD</th>
+            <th class="bag-th-tier" style="background:#8A9BAE;border-right:none">🥈 SILVER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Royal First F/A/P -->
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-first">Royal First (F/A/P)</span></div>
+              <div class="normal-allow">F / A / P<br><strong>3 PCS (32 KGS/PC)</strong></div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-plat">+2 PCS · 32 KGS/PC</span>
+              </div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-gold">+1 PC · 32 KGS</span>
+              </div>
+            </td>
+            <td class="bag-td" rowspan="4">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-silver">+1 PC · 23 KGS</span>
+              </div>
+              <div class="bag-note" style="margin-top:6px;text-align:center">(All intl classes)</div>
+            </td>
+          </tr>
+          <!-- Royal First C -->
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-first">Royal First (O)</span></div>
+              <div class="normal-allow">O<br><strong>2 PCS (32 KGS/PC)</strong></div>
+            </td>
+          </tr>
+          <!-- Royal Silk -->
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-silk">Royal Silk</span></div>
+              <div class="normal-allow">C / D / J / Z / I / R<br><strong>2 PCS (32 KGS/PC)</strong></div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-plat">+2 PCS · 32 KGS/PC</span>
+              </div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-gold">+1 PC · 32 KGS</span>
+              </div>
+            </td>
+          </tr>
+          <!-- Premium Economy Plus -->
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-premplus">Prem Economy Plus** (Z/I)</span></div>
+              <div class="normal-allow">Z / I<br><strong>2 PCS (32 KGS/PC)</strong></div>
+            </td>
+          </tr>
+          <!-- Premium Economy U/E -->
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-prem">Premium Economy (U/E)</span></div>
+              <div class="normal-allow">U / E<br><strong>2 PCS (23 KGS/PC)</strong></div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-plat">+2 PCS · 23 KGS/PC</span>
+              </div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-gold">+1 PC · 23 KGS</span>
+              </div>
+            </td>
+            <td class="bag-td" rowspan="2">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-silver">+1 PC · 23 KGS</span>
+              </div>
+            </td>
+          </tr>
+          <!-- Economy Y/B/M/H... -->
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-eco">Economy (Y/B/M/H/Q/T)</span></div>
+              <div class="normal-allow">Y / B / M / H / Q / T<br><strong>2 PCS (23 KGS/PC)</strong></div>
+            </td>
+          </tr>
+          <!-- Economy K/S/V... -->
+          <tr>
+            <td class="bag-td-class">
+              <div style="margin-bottom:6px"><span class="class-badge class-eco">Economy (K/S/V/W/L/X/N)</span></div>
+              <div class="normal-allow">K / S / V / W*** / L*** / X / N<br><strong>1 PC (23 KGS)</strong></div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-plat">+2 PCS · 23 KGS/PC</span>
+              </div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-gold">+1 PC · 23 KGS</span>
+              </div>
+            </td>
+            <td class="bag-td">
+              <div class="luggage-vis">🧳</div>
+              <div class="bag-pill-wrap">
+                <span class="bag-pill bp-silver">+1 PC · 23 KGS</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box" style="margin-bottom:10px">
+      <span class="note-icon">⚠️</span>
+      <span>* Silver membership tier is <strong>not entitled</strong> to additional baggage allowance on the same table row as Platinum/Gold where separate Silver column shows 23kg — this applies across all international economy classes.</span>
+    </div>
+    <div class="note-box">
+      <span class="note-icon">✈️</span>
+      <span>** <strong>Premium Economy Plus</strong> class (fare codes Z/I) is available <strong>only on Airbus A330-300 (33C variant)</strong>. &nbsp; *** <strong>W, L booking classes</strong>: conditions apply — some destinations have no baggage allowance.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TIER QUALIFICATION ════ -->
+<section class="section" id="qualifying">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Status Qualification</div>
+    <h2 class="sec-h">How to Reach<br>Each Tier</h2>
+    <p class="sec-sub">Miles are evaluated on a rolling basis at every account activity. Status is valid for 24 months from the date of attainment.</p>
+  </div>
+  <div class="qual-grid">
+    <div class="qual-card">
+      <div class="qual-head" style="--qc-a:#321858;--qc-b:#4B2882">
+        <div class="qual-head-bg">💎</div>
+        <div class="qual-head-label">Top Status</div>
+        <div class="qual-head-title">Platinum</div>
+      </div>
+      <div class="qual-body">
+        <div class="qual-row"><span class="qual-key">12-mo Option</span><span class="qual-val" style="color:var(--purple)">80,000 tier miles</span></div>
+        <div class="qual-row"><span class="qual-key">Consecutive Periods</span><span class="qual-val">2 × 12 months</span></div>
+        <div class="qual-row"><span class="qual-key">Eligible Classes</span><span class="qual-val">Royal First & Royal Silk only</span></div>
+        <div class="qual-row"><span class="qual-key">Partner Miles Count?</span><span class="qual-val" style="color:var(--magenta)">No — THAI only</span></div>
+        <div class="qual-row"><span class="qual-key">Status Duration</span><span class="qual-val">24 months</span></div>
+      </div>
+    </div>
+    <div class="qual-card">
+      <div class="qual-head" style="--qc-a:#9A6E1A;--qc-b:#C8922A">
+        <div class="qual-head-bg">🥇</div>
+        <div class="qual-head-label">Premium Status</div>
+        <div class="qual-head-title">Gold</div>
+      </div>
+      <div class="qual-body">
+        <div class="qual-row"><span class="qual-key">12-mo Option A</span><span class="qual-val" style="color:var(--gold-d)">50,000 qual. miles</span></div>
+        <div class="qual-row"><span class="qual-key">24-mo Option</span><span class="qual-val">80,000 qual. miles</span></div>
+        <div class="qual-row"><span class="qual-key">Sector Option</span><span class="qual-val">40 intl sectors · 12 mo</span></div>
+        <div class="qual-row"><span class="qual-key">Excluded Classes</span><span class="qual-val" style="color:var(--magenta)">T K S G V W L</span></div>
+        <div class="qual-row"><span class="qual-key">Status Duration</span><span class="qual-val">24 months</span></div>
+      </div>
+    </div>
+    <div class="qual-card">
+      <div class="qual-head" style="--qc-a:#5A6978;--qc-b:#8A9BAE">
+        <div class="qual-head-bg">🥈</div>
+        <div class="qual-head-label">Entry Elite</div>
+        <div class="qual-head-title">Silver</div>
+      </div>
+      <div class="qual-body">
+        <div class="qual-row"><span class="qual-key">12-mo Option</span><span class="qual-val" style="color:var(--silver)">10,000 qual. miles</span></div>
+        <div class="qual-row"><span class="qual-key">24-mo Option</span><span class="qual-val">15,000 qual. miles</span></div>
+        <div class="qual-row"><span class="qual-key">Partner Miles</span><span class="qual-val">Yes — Star Alliance</span></div>
+        <div class="qual-row"><span class="qual-key">Star Alliance Eq.</span><span class="qual-val">Silver</span></div>
+        <div class="qual-row"><span class="qual-key">Status Duration</span><span class="qual-val">24 months</span></div>
+      </div>
+    </div>
+    <div class="qual-card">
+      <div class="qual-head" style="--qc-a:#374151;--qc-b:#6B7280">
+        <div class="qual-head-bg">🌸</div>
+        <div class="qual-head-label">Free Entry</div>
+        <div class="qual-head-title">Basic</div>
+      </div>
+      <div class="qual-body">
+        <div class="qual-row"><span class="qual-key">Requirement</span><span class="qual-val" style="color:#16A34A">Free — enrol online</span></div>
+        <div class="qual-row"><span class="qual-key">Age Minimum</span><span class="qual-val">2 years old</span></div>
+        <div class="qual-row"><span class="qual-key">Welcome Bonus</span><span class="qual-val" style="color:var(--gold-d)">2,500 first flight miles</span></div>
+        <div class="qual-row"><span class="qual-key">Miles Expiry</span><span class="qual-val">3 years (quarterly)</span></div>
+        <div class="qual-row"><span class="qual-key">Status Duration</span><span class="qual-val">Permanent (no expiry)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MILE EARNING ════ -->
+<section class="section section-alt" id="earning">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Miles Earning</div>
+    <h2 class="sec-h">How Miles Accrue</h2>
+    <p class="sec-sub">Earn on THAI and 25 Star Alliance partners. Tier bonus stacks on top of class multipliers.</p>
+  </div>
+
+  <div class="earn-grid">
+    <div class="earn-card">
+      <div class="earn-card-head">
+        <div class="earn-card-icon" style="background:rgba(75,40,130,.1)">✈️</div>
+        <div>
+          <div class="earn-card-title">THAI Flights — Class Multiplier</div>
+          <div class="earn-card-sub">% of actual distance flown</div>
+        </div>
+      </div>
+      <table class="earn-table">
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-first">Royal First F/A/P</span></td><td class="earn-td">150% miles</td></tr>
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-silk">Royal Silk C/D/J/Z/I/R</span></td><td class="earn-td">150% miles</td></tr>
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-prem">Premium Eco U/Y/B</span></td><td class="earn-td">110% miles</td></tr>
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-eco">Economy H/M/Q/T</span></td><td class="earn-td">100% miles</td></tr>
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-eco">Economy K/S/V/W/L</span></td><td class="earn-td">50% miles</td></tr>
+        <tr class="earn-tr"><td class="earn-td"><span class="class-badge class-eco">Economy X/N</span></td><td class="earn-td">25% miles</td></tr>
+        <tr class="earn-tr" style="background:rgba(75,40,130,.02)"><td class="earn-td" style="font-size:11px;color:var(--text3)" colspan="2">Min. 500 miles on THAI flights under 500mi distance</td></tr>
+      </table>
+    </div>
+
+    <div class="earn-card">
+      <div class="earn-card-head">
+        <div class="earn-card-icon" style="background:rgba(200,146,42,.12)">⭐</div>
+        <div>
+          <div class="earn-card-title">Tier Bonus Miles (on top of class ×)</div>
+          <div class="earn-card-sub">Applied on THAI-operated flights</div>
+        </div>
+      </div>
+      <table class="earn-table">
+        <tr class="earn-tr"><td class="earn-td">💎 Platinum</td><td class="earn-td" style="color:var(--purple)">+20% bonus miles</td></tr>
+        <tr class="earn-tr"><td class="earn-td">🥇 Gold</td><td class="earn-td" style="color:var(--gold-d)">+10% bonus miles</td></tr>
+        <tr class="earn-tr"><td class="earn-td">🥈 Silver</td><td class="earn-td" style="color:var(--silver)">+5% bonus miles</td></tr>
+        <tr class="earn-tr"><td class="earn-td">🌸 Basic</td><td class="earn-td" style="color:var(--text3)">No bonus</td></tr>
+        <tr class="earn-tr" style="background:rgba(200,146,42,.04)">
+          <td class="earn-td" colspan="2" style="font-size:12px;color:var(--text2)">
+            <strong>Example:</strong> 1,000mi Royal Silk (150%) + Gold (+10%) = <span style="color:var(--purple);font-family:'JetBrains Mono',monospace">1,650 miles</span>
+          </td>
+        </tr>
+        <tr class="earn-tr"><td class="earn-td">💳 Citi Transfer</td><td class="earn-td" style="color:var(--text2)">1:1 ratio (US partner)</td></tr>
+        <tr class="earn-tr"><td class="earn-td">🛏 Hotel Partners</td><td class="earn-td" style="color:var(--text2)">Varies by partner</td></tr>
+        <tr class="earn-tr"><td class="earn-td">🛒 Buy Miles</td><td class="earn-td" style="color:var(--text2)">$35 / 1,000 (max 150K/yr)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="chart-row" style="margin-top:28px">
+    <div class="cbox">
+      <div class="cbox-title">Miles Required by Tier</div>
+      <div class="cbox-sub">12-month qualifying miles</div>
+      <div class="ch-wrap"><canvas id="chartTierMiles"></canvas></div>
+    </div>
+    <div class="cbox">
+      <div class="cbox-title">Tier Bonus % Comparison</div>
+      <div class="cbox-sub">Additional miles per flight</div>
+      <div class="ch-wrap"><canvas id="chartBonus"></canvas></div>
+    </div>
+    <div class="cbox">
+      <div class="cbox-title">International Baggage (Platinum)</div>
+      <div class="cbox-sub">Normal + Additional pieces by class</div>
+      <div class="ch-wrap"><canvas id="chartBag"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FULL COMPARE ════ -->
+<section class="section" id="compare">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Full Comparison</div>
+    <h2 class="sec-h">Benefits Matrix</h2>
+    <p class="sec-sub">All four tiers side by side across every major benefit category.</p>
+  </div>
+  <div class="compare-wrap">
+    <div class="compare-head">
+      <div class="ch-empty">Benefit</div>
+      <div class="ch-tier">🌸 Basic</div>
+      <div class="ch-tier">🥈 Silver</div>
+      <div class="ch-tier highlight">🥇 Gold</div>
+      <div class="ch-tier highlight">💎 Platinum</div>
+    </div>
+    <div id="compare-rows"></div>
+  </div>
+</section>
+
+<!-- ════ REDEMPTION ════ -->
+<section class="section section-alt" id="redeem">
+  <div class="sec-hd">
+    <div class="sec-label">✦ Mile Redemption</div>
+    <h2 class="sec-h">Redeem Your Miles</h2>
+    <p class="sec-sub">Use accrued miles for flights, upgrades, hotels, cars, lifestyle and more. Miles valid 3 years.</p>
+  </div>
+  <div class="redeem-grid">
+    <div class="redeem-card"><div class="rc-icon">✈️</div><div class="rc-title">Award Flights</div><div class="rc-desc">Book free flights on THAI and all 26 Star Alliance member airlines worldwide.</div><div class="rc-miles">From 15,000 miles</div></div>
+    <div class="redeem-card"><div class="rc-icon">⬆️</div><div class="rc-title">Cabin Upgrades</div><div class="rc-desc">Upgrade to Royal Silk or Royal First on THAI-operated flights using Cash Plus Miles.</div><div class="rc-miles">From 10,000 miles</div></div>
+    <div class="redeem-card"><div class="rc-icon">🏨</div><div class="rc-title">Hotel Stays</div><div class="rc-desc">Redeem at THAI's global hotel partners including luxury properties across Asia.</div><div class="rc-miles">Partner rates</div></div>
+    <div class="redeem-card"><div class="rc-icon">🚗</div><div class="rc-title">Car Rentals</div><div class="rc-desc">Redeem with global car rental partners for drives at your destination.</div><div class="rc-miles">Partner rates</div></div>
+    <div class="redeem-card"><div class="rc-icon">🍽️</div><div class="rc-title">Dining & Lifestyle</div><div class="rc-desc">Fine dining and lifestyle partner offers in Thailand and select cities.</div><div class="rc-miles">Varies</div></div>
+    <div class="redeem-card"><div class="rc-icon">🌐</div><div class="rc-title">Round the World</div><div class="rc-desc">Star Alliance RTW awards — book multi-continent travel using miles.</div><div class="rc-miles">From 90,000 miles</div></div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer class="footer">
+  <div class="footer-logo">✦ Royal Orchid Plus</div>
+  <div class="footer-sub">
+    Thai Airways International · Baggage data effective 2 March 2026 · Source: THAI In-flight Magazine<br>
+    For bookings & membership: thaiairways.com · ropsvc@thaiairways.com · +66 (0)2 356 1111
+  </div>
+</footer>
+
+<!-- ════ MODAL ════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeMif(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+// ══════════════════════════════════
+// TIER DATA
+// ══════════════════════════════════
+const TIERS = {
+  platinum:{
+    name:'Platinum',emoji:'💎',
+    grad:['#321858','#4B2882'],
+    q12:'80,000 tier miles (THAI First/Business only)',
+    q24:'2 consecutive 12-month periods',
+    sa:'Star Alliance Gold',
+    bonus:'+20% tier miles',
+    lounge:'Royal First lounges worldwide + 1 guest',
+    priorityCheckin:'Dedicated Platinum check-in desk',
+    priorityBoarding:'Yes — all flights',
+    waitlist:'Highest priority (top of list)',
+    upgrades:'Complimentary round-trip + additional per 50K miles (transferable)',
+    tierBonus:'10,000 miles on attainment',
+    statusBonus:'5,000 miles on retain',
+    birthdayAward:'Yes',
+    immigrationFastTrack:'Yes — Suvarnabhumi (intl THAI flights)',
+    mileExpiry:'Never expire while Platinum',
+    bagDomesticSilk:'+2 PCS (52kg/pc) Plat | — Silver',
+    bagDomesticEco:'+2 PCS (23kg/pc)',
+    bagIntlFirst:'+2 PCS (32kg/pc)',
+    bagIntlSilk:'+2 PCS (32kg/pc)',
+    bagIntlEco:'+2 PCS (23kg/pc)',
+    notes:'All qualifying miles must come from THAI-operated flights in Royal First or Royal Silk only. Partner miles do not count toward Platinum attainment.',
+  },
+  gold:{
+    name:'Gold',emoji:'🥇',
+    grad:['#9A6E1A','#C8922A'],
+    q12:'50,000 qualifying miles in 12 months',
+    q24:'80,000 qualifying miles in 24 months',
+    sectors:'40 international THAI sectors in 12 months (excl. T/K/S/G/V/W/L)',
+    sa:'Star Alliance Gold',
+    bonus:'+10% tier miles',
+    lounge:'Royal Silk lounges worldwide + 1 guest',
+    priorityCheckin:'Yes',
+    priorityBoarding:'Yes',
+    waitlist:'Priority — above Silver',
+    upgrades:'1 complimentary round-trip upgrade per year',
+    tierBonus:'5,000 miles on attainment/retain',
+    birthdayAward:'No',
+    immigrationFastTrack:'No',
+    mileExpiry:'Standard 3-year expiry',
+    bagDomesticSilk:'+1 PC (52kg)',
+    bagDomesticEco:'+1 PC (23kg)',
+    bagIntlFirst:'+1 PC (32kg)',
+    bagIntlSilk:'+1 PC (32kg)',
+    bagIntlEco:'+1 PC (23kg)',
+    notes:'Gold is considered the most practical elite tier for frequent THAI travelers. Sector option allows attainment without long-haul premium travel.',
+  },
+  silver:{
+    name:'Silver',emoji:'🥈',
+    grad:['#5A6978','#8A9BAE'],
+    q12:'10,000 qualifying miles in 12 months',
+    q24:'15,000 qualifying miles in 24 months',
+    sa:'Star Alliance Silver',
+    bonus:'+5% tier miles',
+    lounge:'Star Alliance Silver lounges (paid tickets)',
+    priorityCheckin:'No dedicated desk',
+    priorityBoarding:'No',
+    waitlist:'Priority reservation wait-listing (SA flights)',
+    upgrades:'None',
+    tierBonus:'5,000 miles on attainment/retain',
+    birthdayAward:'No',
+    immigrationFastTrack:'No',
+    mileExpiry:'Standard 3-year expiry',
+    bagDomesticSilk:'Not entitled',
+    bagDomesticEco:'+1 PC (23kg) Economy only',
+    bagIntlFirst:'+1 PC (23kg)',
+    bagIntlSilk:'+1 PC (23kg)',
+    bagIntlEco:'+1 PC (23kg)',
+    notes:'Silver is the easiest tier to attain. The main benefit is the 5% bonus miles and Star Alliance Silver recognition. Baggage benefit is limited — does not apply to domestic Silk/Premium Economy.',
+  },
+  basic:{
+    name:'Basic Member',emoji:'🌸',
+    grad:['#374151','#6B7280'],
+    q12:'Free enrolment — no miles required',
+    sa:'None',
+    bonus:'No bonus',
+    lounge:'None',
+    priorityCheckin:'No',
+    priorityBoarding:'No',
+    waitlist:'No priority',
+    upgrades:'None',
+    tierBonus:'2,500 First Flight Bonus miles',
+    birthdayAward:'No',
+    immigrationFastTrack:'No',
+    mileExpiry:'3 years from accrual (quarterly)',
+    bagDomesticSilk:'None',
+    bagDomesticEco:'None',
+    bagIntlFirst:'None',
+    bagIntlSilk:'None',
+    bagIntlEco:'None',
+    notes:'Basic membership gives access to earning and redeeming miles. 2,500 bonus miles awarded after first THAI flight. Miles expire strictly after 3 years — stay active to avoid loss.',
+  },
+};
+
+// ══ OPEN MODAL ══
+window.openTierModal = function(tierId){
+  const t = TIERS[tierId];
+  const gradStyle = `background:linear-gradient(135deg,${t.grad[0]},${t.grad[1]})`;
+
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-hd" style="${gradStyle};position:relative">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div style="position:relative;z-index:2">
+        <div style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.5);font-family:'JetBrains Mono',monospace;margin-bottom:8px">Royal Orchid Plus</div>
+        <div style="font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:#fff;line-height:1">${t.emoji} ${t.name}</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:6px;font-family:'JetBrains Mono',monospace">${t.sa} · ${t.bonus}</div>
+      </div>
+      <div style="position:absolute;right:-20px;bottom:-20px;font-size:150px;opacity:.08">${t.emoji}</div>
+    </div>
+    <div class="modal-bd">
+      <div class="tabs-row">
+        <div class="tab-btn active" onclick="mTab(this,'mt-overview')">Overview</div>
+        <div class="tab-btn" onclick="mTab(this,'mt-baggage')">Baggage</div>
+        <div class="tab-btn" onclick="mTab(this,'mt-qualify')">Qualification</div>
+        <div class="tab-btn" onclick="mTab(this,'mt-perks')">All Perks</div>
+      </div>
+
+      <div class="tab-pane active" id="mt-overview">
+        <div style="background:rgba(75,40,130,.04);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:18px;font-size:13px;color:var(--text2);line-height:1.8">${t.notes}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          ${r('✈ Bonus Miles',t.bonus)}
+          ${r('🏛 Lounge',t.lounge)}
+          ${r('⬆️ Upgrades',t.upgrades)}
+          ${r('🎁 Attain Bonus',t.tierBonus)}
+          ${r('📋 Star Alliance',t.sa)}
+          ${r('⏳ Mile Expiry',t.mileExpiry)}
+        </div>
+      </div>
+
+      <div class="tab-pane" id="mt-baggage">
+        <h4 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-family:'JetBrains Mono',monospace;margin-bottom:14px">DOMESTIC (from 2 March 2026)</h4>
+        ${rb('Royal Silk (C/D/J/Z/I)',t.bagDomesticSilk,'class-silk')}
+        ${rb('Economy (All codes)',t.bagDomesticEco,'class-eco')}
+        <h4 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-family:'JetBrains Mono',monospace;margin:18px 0 14px">INTERNATIONAL (from 2 March 2026)</h4>
+        ${rb('Royal First (F/A/P/O)',t.bagIntlFirst,'class-first')}
+        ${rb('Royal Silk (C/D/J/Z/I/R)',t.bagIntlSilk,'class-silk')}
+        ${rb('Premium Economy / Economy',t.bagIntlEco,'class-eco')}
+        <div class="note-box" style="margin-top:14px"><span class="note-icon">ℹ️</span><span>All pieces capped at 32 KGS/PC for First & Business, 23 KGS/PC for Economy classes.</span></div>
+      </div>
+
+      <div class="tab-pane" id="mt-qualify">
+        ${rq('12-Month Option',t.q12)}
+        ${t.q24?rq('24-Month Option',t.q24):''}
+        ${t.sectors?rq('Sector Option',t.sectors):''}
+        ${rq('Star Alliance Equiv.',t.sa)}
+        ${rq('Status Valid',t.name==='Basic'?'Permanent':'24 months from attainment')}
+        ${rq('Miles Count',t.name==='Platinum'?'THAI First & Silk only':'THAI & all Star Alliance')}
+      </div>
+
+      <div class="tab-pane" id="mt-perks">
+        ${rp('Priority Check-in',t.priorityCheckin,'✅','❌')}
+        ${rp('Priority Boarding',t.priorityBoarding,'✅','❌')}
+        ${rp('Lounge Access',t.lounge!=='None'?'✅ '+t.lounge:'❌',null,null,true)}
+        ${rp('Complimentary Upgrade',t.upgrades!=='None'?'✅ '+t.upgrades:'❌',null,null,true)}
+        ${rp('Waitlist Priority',t.waitlist,null,null,true)}
+        ${rp('Immigration Fast Track',t.immigrationFastTrack,'✅ Yes','❌ No')}
+        ${rp('Tier Bonus Miles',t.bonus,null,null,true)}
+        ${rp('Attainment Miles Bonus',t.tierBonus,null,null,true)}
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+};
+
+function r(label,val){return`<div style="background:white;border:1px solid var(--border);border-radius:8px;padding:14px"><div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:5px">${label}</div><div style="font-size:13px;font-weight:500;color:var(--text)">${val}</div></div>`}
+function rb(cls,val,badge){return`<div style="display:flex;align-items:center;gap:12px;padding:12px;background:white;border:1px solid var(--border);border-radius:8px;margin-bottom:8px"><span class="class-badge ${badge}" style="white-space:nowrap">${cls}</span><span style="font-size:13px;font-weight:600;color:var(--text)">${val}</span></div>`}
+function rq(label,val){return val?`<div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text3)">${label}</span><span style="font-weight:600;color:var(--text);max-width:60%;text-align:right">${val}</span></div>`:``}
+function rp(label,val,yes,no,raw){return`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text2);font-weight:500">${label}</span><span style="color:var(--text);max-width:60%;text-align:right">${val}</span></div>`}
+
+window.mTab = function(btn,id){
+  document.querySelectorAll('#modal-content .tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#modal-content .tab-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+};
+window.closeModal = ()=>document.getElementById('modal-overlay').classList.remove('open');
+window.closeMif = e=>{if(e.target===document.getElementById('modal-overlay'))closeModal()};
+
+// ══ BAGGAGE ROUTE SWITCH ══
+window.switchRoute = function(r,btn){
+  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('bag-domestic').style.display = r==='domestic'?'block':'none';
+  document.getElementById('bag-international').style.display = r==='international'?'block':'none';
+};
+
+// ══ COMPARE TABLE ══
+const COMPARE_ROWS = [
+  {label:'✈ Bonus Miles',        basic:'—',       silver:'+5%',   gold:'+10%',   plat:'+20%',      hl:true},
+  {label:'🏛 Lounge Access',     basic:'—',       silver:'SA Silver',gold:'Royal Silk',plat:'Royal First',hl:true},
+  {label:'⬆️ Complimentary Upgrade',basic:'—',   silver:'—',      gold:'1 RT/yr',plat:'Unlimited',  hl:true},
+  {label:'🎁 Status Bonus Miles',basic:'2,500 welcome',silver:'5,000',gold:'5,000',plat:'10,000',   hl:false},
+  {label:'🧳 Extra Bag Intl (First)',basic:'—',   silver:'+1pc 23kg',gold:'+1pc 32kg',plat:'+2pc 32kg',hl:true},
+  {label:'🧳 Extra Bag Intl (Silk)',basic:'—',    silver:'+1pc 23kg',gold:'+1pc 32kg',plat:'+2pc 32kg',hl:true},
+  {label:'🧳 Extra Bag Intl (Eco)',basic:'—',     silver:'+1pc 23kg',gold:'+1pc 23kg',plat:'+2pc 23kg',hl:true},
+  {label:'🧳 Extra Bag Dom (Silk)',basic:'—',     silver:'—',       gold:'+1pc 52kg',plat:'+2pc 52kg',hl:false},
+  {label:'🧳 Extra Bag Dom (Eco)', basic:'—',     silver:'+1pc 23kg',gold:'+1pc 23kg',plat:'+2pc 23kg',hl:false},
+  {label:'🚀 Priority Check-in', basic:'—',       silver:'—',       gold:'✓',       plat:'Platinum Desk',hl:false},
+  {label:'🚀 Priority Boarding', basic:'—',       silver:'—',       gold:'✓',       plat:'✓',         hl:false},
+  {label:'📋 Star Alliance Tier',basic:'—',       silver:'SA Silver',gold:'SA Gold',plat:'SA Gold',   hl:false},
+  {label:'🚦 Waitlist Priority', basic:'—',       silver:'SA wait',  gold:'Priority',plat:'Highest',  hl:false},
+  {label:'🛂 Immigration FastTrack',basic:'—',    silver:'—',       gold:'—',       plat:'BKK Intl ✓',hl:false},
+  {label:'⏳ Miles Expiry',      basic:'3 years', silver:'3 years', gold:'3 years', plat:'Never (active)',hl:false},
+];
+
+document.getElementById('compare-rows').innerHTML = COMPARE_ROWS.map(row=>`
+  <div class="compare-row">
+    <div class="cr-label">${row.label}</div>
+    <div class="cr-cell">${row.basic}</div>
+    <div class="cr-cell">${row.silver}</div>
+    <div class="cr-cell ${row.hl?'hl':''}">${row.gold}</div>
+    <div class="cr-cell ${row.hl?'hl':''}" style="font-weight:600;color:var(--purple)">${row.plat}</div>
+  </div>`).join('');
+
+// ══ CHARTS ══
+Chart.defaults.font.family = "'JetBrains Mono', monospace";
+Chart.defaults.font.size = 10;
+Chart.defaults.color = '#4A3558';
+
+const tooltipDef = {
+  backgroundColor:'#2D1F3D',
+  borderColor:'rgba(200,146,42,.35)',
+  borderWidth:1,
+  titleColor:'#FDF9F3',
+  bodyColor:'#C8A0D8',
+  padding:10,cornerRadius:6
+};
+
+// Tier miles bar
+new Chart(document.getElementById('chartTierMiles'),{
+  type:'bar',
+  data:{
+    labels:['Basic','Silver','Gold','Platinum'],
+    datasets:[{
+      data:[0,10000,50000,80000],
+      backgroundColor:['#6B7280AA','#8A9BAEAA','#C8922AAA','#4B2882AA'],
+      borderColor:['#6B7280','#8A9BAE','#C8922A','#4B2882'],
+      borderWidth:1.5,borderRadius:5
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{...tooltipDef,callbacks:{label:c=>`${c.raw.toLocaleString()} miles`}}},
+    scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>v>=1000?v/1000+'K':v}}}
+  }
+});
+
+// Bonus % radar
+new Chart(document.getElementById('chartBonus'),{
+  type:'doughnut',
+  data:{
+    labels:['Basic (0%)','Silver (+5%)','Gold (+10%)','Platinum (+20%)'],
+    datasets:[{
+      data:[1,5,10,20],
+      backgroundColor:['#6B728055','#8A9BAE88','#C8922A88','#4B288288'],
+      borderColor:['#6B7280','#8A9BAE','#C8922A','#4B2882'],
+      borderWidth:1.5,hoverOffset:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,cutout:'60%',
+    plugins:{
+      legend:{position:'bottom',labels:{boxWidth:10,padding:10}},
+      tooltip:{...tooltipDef,callbacks:{label:c=>`${c.label}: ${c.raw}% bonus`}}
+    }
+  }
+});
+
+// Baggage bar
+new Chart(document.getElementById('chartBag'),{
+  type:'bar',
+  data:{
+    labels:['Royal First F/A/P','Royal First O','Royal Silk','Prem Eco Plus','Prem Eco U/E','Economy Y/B','Economy K/S/V'],
+    datasets:[
+      {label:'Normal Allow (pcs)',data:[3,2,2,2,2,2,1],backgroundColor:'rgba(75,40,130,.25)',borderColor:'rgba(75,40,130,.6)',borderWidth:1,borderRadius:3},
+      {label:'Platinum Additional (pcs)',data:[2,2,2,2,2,2,2],backgroundColor:'rgba(200,146,42,.4)',borderColor:'#C8922A',borderWidth:1,borderRadius:3},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'bottom',labels:{boxWidth:10,padding:8}},
+      tooltip:{...tooltipDef,callbacks:{label:c=>`${c.dataset.label}: ${c.raw} piece(s)`}}
+    },
+    scales:{
+      x:{stacked:false,grid:{display:false},ticks:{maxRotation:35,font:{size:9}}},
+      y:{ticks:{stepSize:1}}
+    }
+  }
+});
+
+// ══ SCROLL NAV ══
+window.goto = id => document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+
+// Live date
+document.querySelector('.nav-sub').textContent = `Benefits & Baggage Guide · ${new Date().getFullYear()}`;
+</script>
+</body>
+</html>

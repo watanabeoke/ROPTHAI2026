@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thai Airways — Fleet Explorer 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --thai-purple: #4B2882;
+  --thai-gold: #C8922A;
+  --thai-magenta: #A8174A;
+  --thai-light: #F8F4EE;
+  --thai-cream: #FDF9F3;
+  --thai-dark: #1A1018;
+  --thai-mid: #2D1F3D;
+  --text-dark: #1A1018;
+  --text-mid: #4A3558;
+  --text-light: #8B7A9A;
+  --border: rgba(75,40,130,0.12);
+  --shadow: rgba(75,40,130,0.15);
+  --card-bg: #FFFFFF;
+  --gold-light: rgba(200,146,42,0.12);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--thai-cream);
+  color: var(--text-dark);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  background: linear-gradient(135deg, #1A1018 0%, #2D1F3D 45%, #4B2882 100%);
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(200,146,42,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(168,23,74,0.15) 0%, transparent 60%);
+}
+
+.hero-stripes {
+  position:absolute; right:0; top:0; bottom:0; width:45%;
+  background: repeating-linear-gradient(
+    -15deg,
+    transparent, transparent 40px,
+    rgba(200,146,42,0.04) 40px, rgba(200,146,42,0.04) 42px,
+    transparent 42px, transparent 80px,
+    rgba(75,40,130,0.08) 80px, rgba(75,40,130,0.08) 82px
+  );
+}
+
+.nav {
+  position: relative; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 52px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+}
+
+.nav-emblem {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--thai-gold), #E8B84B);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; box-shadow: 0 4px 20px rgba(200,146,42,0.5);
+}
+
+.nav-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600;
+  color: white; letter-spacing: 0.5px;
+}
+
+.nav-sub { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 2px; text-transform: uppercase; }
+
+.nav-right {
+  display: flex; gap: 8px;
+}
+
+.nav-pill {
+  padding: 6px 16px; border-radius: 20px;
+  font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05);
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'JetBrains Mono', monospace;
+}
+.nav-pill:hover { background: rgba(200,146,42,0.2); border-color: var(--thai-gold); color: var(--thai-gold); }
+
+.hero-content {
+  flex: 1; position: relative; z-index: 5;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 52px 80px;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(200,146,42,0.15);
+  border: 1px solid rgba(200,146,42,0.35);
+  padding: 6px 16px; border-radius: 20px;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--thai-gold); margin-bottom: 28px;
+  font-family: 'JetBrains Mono', monospace;
+  width: fit-content;
+}
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px,7vw,96px);
+  font-weight: 300; line-height: 0.95;
+  color: white; margin-bottom: 6px;
+  letter-spacing: -2px;
+}
+
+.hero-h1 em { font-style: italic; color: var(--thai-gold); }
+
+.hero-h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px,3vw,38px);
+  font-weight: 300; color: rgba(255,255,255,0.55);
+  margin-bottom: 40px; letter-spacing: 2px;
+}
+
+.hero-stats {
+  display: flex; gap: 40px; margin-bottom: 52px;
+}
+
+.hstat { border-left: 2px solid var(--thai-gold); padding-left: 16px; }
+.hstat-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px; font-weight: 500; color: white; line-height: 1;
+}
+.hstat-label { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+
+.hero-cta {
+  display: flex; gap: 14px;
+}
+
+.btn-primary {
+  padding: 14px 32px; border-radius: 4px;
+  background: linear-gradient(135deg, var(--thai-gold), #E8B84B);
+  color: var(--thai-dark); font-weight: 600; font-size: 13px;
+  letter-spacing: 1px; text-transform: uppercase;
+  border: none; cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(200,146,42,0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(200,146,42,0.5); }
+
+.btn-secondary {
+  padding: 14px 32px; border-radius: 4px;
+  background: transparent;
+  color: rgba(255,255,255,0.7); font-weight: 500; font-size: 13px;
+  letter-spacing: 1px; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.25); cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-secondary:hover { border-color: white; color: white; }
+
+.hero-plane-art {
+  position: absolute; right: -2%; bottom: -5%;
+  width: 55%; opacity: 0.06;
+  font-size: 320px; line-height: 1;
+  color: white; pointer-events: none;
+  transform: rotate(-8deg);
+  font-family: serif;
+}
+
+/* ═══ FLEET OVERVIEW BAR ═══ */
+.overview-bar {
+  background: var(--thai-purple);
+  padding: 20px 52px;
+  display: flex; align-items: center; gap: 32px;
+  overflow-x: auto;
+}
+
+.ov-item {
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
+}
+
+.ov-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.ov-name { font-size: 12px; color: rgba(255,255,255,0.7); white-space: nowrap; }
+.ov-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; font-weight: 500; color: var(--thai-gold);
+}
+
+.ov-divider { width: 1px; height: 30px; background: rgba(255,255,255,0.12); flex-shrink: 0; }
+
+/* ═══ SECTION ═══ */
+.section { padding: 72px 52px; }
+.section-alt { background: white; }
+
+.section-label {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--thai-gold); font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 8px;
+}
+
+.section-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px,4vw,52px); font-weight: 400;
+  color: var(--thai-dark); line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.section-sub { font-size: 14px; color: var(--text-light); max-width: 540px; line-height: 1.7; }
+
+.section-header { margin-bottom: 48px; }
+
+/* ═══ FLEET FILTER TABS ═══ */
+.filter-tabs {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.ftab {
+  padding: 8px 20px; border-radius: 3px;
+  font-size: 12px; letter-spacing: 0.5px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--text-mid);
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.ftab.active { background: var(--thai-purple); color: white; border-color: var(--thai-purple); }
+.ftab:hover:not(.active) { border-color: var(--thai-purple); color: var(--thai-purple); }
+
+/* ═══ AIRCRAFT CARDS ═══ */
+.aircraft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 28px;
+}
+
+.aircraft-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px var(--shadow);
+  position: relative;
+}
+
+.aircraft-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(75,40,130,0.2);
+  border-color: var(--thai-purple);
+}
+
+.card-banner {
+  height: 5px;
+  background: linear-gradient(90deg, var(--thai-purple), var(--thai-gold));
+}
+
+.card-top {
+  padding: 24px 24px 16px;
+  display: flex; align-items: flex-start; justify-content: space-between;
+}
+
+.card-aircraft-viz {
+  font-size: 56px; line-height: 1;
+  filter: drop-shadow(0 4px 12px rgba(75,40,130,0.2));
+  transition: transform 0.4s;
+}
+
+.aircraft-card:hover .card-aircraft-viz { transform: translateX(6px) scale(1.05); }
+
+.card-name-block { text-align: right; }
+
+.card-model {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 500; color: var(--thai-dark);
+  line-height: 1;
+}
+
+.card-variant {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--text-light);
+  letter-spacing: 1px; margin-top: 3px;
+}
+
+.card-fleet-badge {
+  display: inline-block; margin-top: 8px;
+  background: var(--thai-purple); color: white;
+  padding: 3px 10px; border-radius: 2px;
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.card-divider { height: 1px; background: var(--border); margin: 0 24px; }
+
+.card-seats {
+  padding: 16px 24px;
+  display: flex; gap: 0;
+}
+
+.seat-class {
+  flex: 1; text-align: center; padding: 8px 4px;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.seat-class:last-child { border-right: none; }
+
+.seat-count {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 500; line-height: 1;
+}
+
+.seat-label { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); margin-top: 4px; }
+
+.seat-none { color: var(--border); font-size: 18px; }
+
+.card-bottom {
+  padding: 14px 24px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(75,40,130,0.03);
+}
+
+.card-total-seats {
+  font-size: 12px; color: var(--text-mid);
+}
+.card-total-seats strong {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px; color: var(--thai-purple);
+}
+
+.card-explore-btn {
+  padding: 7px 18px; border-radius: 3px;
+  background: transparent; border: 1px solid var(--thai-purple);
+  color: var(--thai-purple); font-size: 11px;
+  letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.card-explore-btn:hover { background: var(--thai-purple); color: white; }
+
+/* ═══ MODAL ═══ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(26,16,24,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: none; align-items: flex-start; justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--thai-cream);
+  width: 100%; max-width: 960px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  animation: modalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalIn {
+  from { opacity:0; transform: scale(0.92) translateY(20px); }
+  to { opacity:1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--thai-dark), var(--thai-mid));
+  padding: 36px 40px 32px;
+  position: relative; overflow: hidden;
+}
+
+.modal-header::before {
+  content:'';position:absolute;inset:0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(200,146,42,0.2), transparent 60%);
+}
+
+.modal-close {
+  position: absolute; top: 20px; right: 24px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: white; font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; z-index: 10;
+}
+.modal-close:hover { background: rgba(255,255,255,0.2); }
+
+.modal-plane-art {
+  position: absolute; right: -20px; bottom: -30px;
+  font-size: 200px; opacity: 0.06; pointer-events: none;
+}
+
+.modal-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--thai-gold); margin-bottom: 10px;
+}
+
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px; font-weight: 300; color: white;
+  line-height: 1; margin-bottom: 4px;
+}
+
+.modal-subtitle {
+  font-size: 13px; color: rgba(255,255,255,0.45);
+  letter-spacing: 1px;
+}
+
+.modal-kpis {
+  display: flex; gap: 32px; margin-top: 28px; position: relative; z-index: 2;
+}
+
+.mkpi { border-left: 2px solid var(--thai-gold); padding-left: 14px; }
+.mkpi-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px; color: white; line-height: 1;
+}
+.mkpi-label { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 1px; text-transform: uppercase; }
+
+.modal-body { padding: 36px 40px; }
+
+/* Modal Tabs */
+.mtab-row { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 32px; }
+.mtab {
+  padding: 10px 24px; font-size: 12px; letter-spacing: 0.5px;
+  text-transform: uppercase; cursor: pointer;
+  color: var(--text-light); border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all 0.2s;
+}
+.mtab.active { color: var(--thai-purple); border-bottom-color: var(--thai-purple); font-weight: 600; }
+.mtab:hover:not(.active) { color: var(--thai-dark); }
+
+.mtab-content { display: none; }
+.mtab-content.active { display: block; }
+
+/* Seat Map */
+.seatmap-container {
+  background: linear-gradient(180deg, #EEF0F8 0%, #F8F4EE 100%);
+  border-radius: 8px; padding: 24px;
+  margin-bottom: 24px; overflow-x: auto;
+}
+
+.seatmap-cabin {
+  margin-bottom: 16px;
+}
+
+.cabin-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cabin-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace; color: var(--text-mid);
+  font-weight: 600;
+}
+
+.cabin-count {
+  font-size: 10px; color: var(--text-light);
+  background: white; border-radius: 10px; padding: 2px 8px;
+}
+
+.seat-row {
+  display: flex; align-items: center; gap: 5px;
+  margin-bottom: 5px;
+}
+
+.seat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--text-light); width: 22px; text-align: right;
+}
+
+.seat-block { display: flex; gap: 3px; }
+.seat-aisle { width: 12px; }
+
+.seat {
+  width: 22px; height: 22px; border-radius: 4px 4px 2px 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7px; font-weight: 600;
+  transition: all 0.15s; cursor: default;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+.seat:hover { transform: scale(1.2); z-index: 5; position: relative; }
+
+.seat-first { background: linear-gradient(135deg,#C8922A,#E8B84B); color: white; }
+.seat-business { background: linear-gradient(135deg,#4B2882,#6B44A8); color: white; }
+.seat-premplus { background: linear-gradient(135deg,#A8174A,#C83468); color: white; }
+.seat-premium { background: linear-gradient(135deg,#2D6A8F,#4A8FB5); color: white; }
+.seat-economy { background: #E8E4F0; color: #4B2882; }
+.seat-exit { background: #FFE4E4 !important; color: #CC2244 !important; border-color: #CC2244 !important; }
+
+/* Specs Grid */
+.specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.spec-block {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.spec-block-title {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--thai-gold); font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 14px; font-weight: 600;
+}
+
+.spec-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid rgba(75,40,130,0.06);
+  font-size: 13px;
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-key { color: var(--text-light); }
+.spec-val { font-weight: 500; color: var(--thai-dark); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+/* Amenities */
+.amenities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+
+.amenity-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 8px; padding: 18px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+
+.amenity-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+
+.amenity-name { font-size: 12px; font-weight: 600; color: var(--thai-dark); margin-bottom: 3px; }
+.amenity-desc { font-size: 11px; color: var(--text-light); line-height: 1.5; }
+
+/* Route info */
+.route-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.route-tag {
+  padding: 5px 14px; border-radius: 3px;
+  font-size: 11px; letter-spacing: 0.5px;
+  background: rgba(75,40,130,0.08); color: var(--thai-purple);
+  border: 1px solid rgba(75,40,130,0.15);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ═══ CHARTS SECTION ═══ */
+.charts-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px;
+  margin-bottom: 32px;
+}
+
+.chart-box {
+  background: white; border: 1px solid var(--border);
+  border-radius: 8px; padding: 24px;
+}
+.chart-box.span2 { grid-column: span 2; }
+.chart-box.span3 { grid-column: span 3; }
+
+.chart-box-title {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-mid); font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 4px; font-weight: 600;
+}
+.chart-box-sub { font-size: 12px; color: var(--text-light); margin-bottom: 18px; }
+
+.chart-wrap { position: relative; height: 200px; }
+.chart-wrap.tall { height: 280px; }
+
+/* ═══ COMPARISON TABLE ═══ */
+.comp-table-wrap {
+  overflow-x: auto; border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.comp-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px;
+}
+
+.comp-table th {
+  background: var(--thai-purple); color: white;
+  padding: 12px 18px; text-align: left;
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace; font-weight: 500;
+}
+
+.comp-table td {
+  padding: 13px 18px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-table tr:hover td { background: rgba(75,40,130,0.03); }
+
+.type-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+}
+.boeing { background: rgba(75,40,130,0.1); color: var(--thai-purple); }
+.airbus { background: rgba(200,146,42,0.12); color: #8A5A10; }
+
+.bar-inline {
+  display: flex; align-items: center; gap: 8px;
+}
+.bar-bg { flex:1; height:4px; background:rgba(75,40,130,0.1); border-radius:2px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:2px; background:linear-gradient(90deg,var(--thai-purple),var(--thai-gold)); }
+
+/* ═══ FOOTER ═══ */
+.footer {
+  background: var(--thai-dark);
+  padding: 40px 52px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; color: white; margin-bottom: 8px;
+}
+.footer-sub { font-size: 12px; color: rgba(255,255,255,0.3); font-family: 'JetBrains Mono', monospace; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav,.section,.hero-content,.overview-bar { padding-left:20px; padding-right:20px; }
+  .hero-stats { flex-wrap:wrap; gap:20px; }
+  .aircraft-grid { grid-template-columns:1fr; }
+  .charts-grid { grid-template-columns:1fr; }
+  .chart-box.span2,.chart-box.span3 { grid-column:span 1; }
+  .specs-grid { grid-template-columns:1fr; }
+  .modal-body { padding:24px 20px; }
+  .modal-header { padding:28px 24px; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.aircraft-card { animation: fadeUp 0.4s ease both; }
+.aircraft-card:nth-child(1){animation-delay:0.05s}
+.aircraft-card:nth-child(2){animation-delay:0.1s}
+.aircraft-card:nth-child(3){animation-delay:0.15s}
+.aircraft-card:nth-child(4){animation-delay:0.2s}
+.aircraft-card:nth-child(5){animation-delay:0.25s}
+.aircraft-card:nth-child(6){animation-delay:0.3s}
+.aircraft-card:nth-child(7){animation-delay:0.35s}
+.aircraft-card:nth-child(8){animation-delay:0.4s}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-stripes"></div>
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="nav-emblem">✈</div>
+      <div>
+        <div class="nav-title">THAI Airways International</div>
+        <div class="nav-sub">Fleet Explorer 2026</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="nav-pill" onclick="scrollToSection('fleet')">Fleet</button>
+      <button class="nav-pill" onclick="scrollToSection('analytics')">Analytics</button>
+      <button class="nav-pill" onclick="scrollToSection('compare')">Compare</button>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-tag">✦ Official Fleet Data · March 2026</div>
+    <div class="hero-h1">Our <em>Fleet</em></div>
+    <div class="hero-h2">Thai Airways International</div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-val">79</div><div class="hstat-label">Total Aircraft</div></div>
+      <div class="hstat"><div class="hstat-val">8</div><div class="hstat-label">Aircraft Types</div></div>
+      <div class="hstat"><div class="hstat-val">5</div><div class="hstat-label">Cabin Classes</div></div>
+      <div class="hstat"><div class="hstat-val">348</div><div class="hstat-label">Max Seats</div></div>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="scrollToSection('fleet')">Explore Fleet</button>
+      <button class="btn-secondary" onclick="scrollToSection('analytics')">View Analytics</button>
+    </div>
+  </div>
+  <div class="hero-plane-art">✈</div>
+</section>
+
+<!-- ═══ OVERVIEW BAR ═══ -->
+<div class="overview-bar">
+  <div class="ov-item"><div class="ov-dot" style="background:#6B44A8"></div><span class="ov-name">Boeing 777-300ER</span><span class="ov-count">17</span></div>
+  <div class="ov-divider"></div>
+  <div class="ov-item"><div class="ov-dot" style="background:#38A89D"></div><span class="ov-name">Airbus A350-900</span><span class="ov-count">23</span></div>
+  <div class="ov-divider"></div>
+  <div class="ov-item"><div class="ov-dot" style="background:#C8922A"></div><span class="ov-name">Airbus A330-300</span><span class="ov-count">6</span></div>
+  <div class="ov-divider"></div>
+  <div class="ov-item"><div class="ov-dot" style="background:#2D6A8F"></div><span class="ov-name">Boeing 787-9</span><span class="ov-count">4</span></div>
+  <div class="ov-divider"></div>
+  <div class="ov-item"><div class="ov-dot" style="background:#A8174A"></div><span class="ov-name">Boeing 777-200ER</span><span class="ov-count">1</span></div>
+  <div class="ov-divider"></div>
+  <div class="ov-item"><div class="ov-dot" style="background:#4A7C59"></div><span class="ov-name">Boeing 787-8</span><span class="ov-count">6</span></div>
+  <div class="ov-divider"></div>
+  <div class="ov-item"><div class="ov-dot" style="background:#7A5EA8"></div><span class="ov-name">Airbus A321neo</span><span class="ov-count">2</span></div>
+  <div class="ov-divider"></div>
+  <div class="ov-item"><div class="ov-dot" style="background:#D4813A"></div><span class="ov-name">Airbus A320-200</span><span class="ov-count">20</span></div>
+</div>
+
+<!-- ═══ FLEET CARDS ═══ -->
+<section class="section" id="fleet">
+  <div class="section-header">
+    <div class="section-label">✦ Aircraft Fleet</div>
+    <h2 class="section-heading">Every Aircraft,<br>Inside & Out</h2>
+    <p class="section-sub">Detailed cabin configurations, seat maps, specifications, and amenities for all 79 aircraft across 8 types.</p>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="ftab active" onclick="filterFleet('all',this)">All Aircraft (79)</button>
+    <button class="ftab" onclick="filterFleet('boeing',this)">Boeing (22)</button>
+    <button class="ftab" onclick="filterFleet('airbus',this)">Airbus (51+2=51)</button>
+    <button class="ftab" onclick="filterFleet('widebody',this)">Wide-body</button>
+    <button class="ftab" onclick="filterFleet('narrowbody',this)">Narrow-body</button>
+  </div>
+
+  <div class="aircraft-grid" id="aircraft-grid"></div>
+</section>
+
+<!-- ═══ ANALYTICS ═══ -->
+<section class="section section-alt" id="analytics">
+  <div class="section-header">
+    <div class="section-label">✦ Fleet Analytics</div>
+    <h2 class="section-heading">Fleet Intelligence</h2>
+    <p class="section-sub">Capacity distribution, seat class breakdown, and fleet composition analysis.</p>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-box">
+      <div class="chart-box-title">Aircraft Count</div>
+      <div class="chart-box-sub">By type — 79 total</div>
+      <div class="chart-wrap"><canvas id="chartCount"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">Total Seat Capacity</div>
+      <div class="chart-box-sub">All aircraft combined</div>
+      <div class="chart-wrap"><canvas id="chartCapacity"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">Cabin Class Mix</div>
+      <div class="chart-box-sub">Seat type distribution</div>
+      <div class="chart-wrap"><canvas id="chartClassMix"></canvas></div>
+    </div>
+    <div class="chart-box span2">
+      <div class="chart-box-title">Seat Capacity Breakdown by Aircraft</div>
+      <div class="chart-box-sub">Economy · Royal Silk · Premium Economy · First</div>
+      <div class="chart-wrap tall"><canvas id="chartBreakdown"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">Manufacturer Split</div>
+      <div class="chart-box-sub">Boeing vs Airbus</div>
+      <div class="chart-wrap"><canvas id="chartMfg"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMPARISON TABLE ═══ -->
+<section class="section" id="compare">
+  <div class="section-header">
+    <div class="section-label">✦ Fleet Comparison</div>
+    <h2 class="section-heading">Side-by-Side Matrix</h2>
+    <p class="section-sub">Complete specifications and seat counts across all variants, as of March 2026.</p>
+  </div>
+
+  <div class="comp-table-wrap">
+    <table class="comp-table" id="comp-table"></table>
+  </div>
+</section>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalIfBg(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-logo">✈ Thai Airways International</div>
+  <div class="footer-sub">Fleet data accurate as of March 2026 · 79 aircraft · Source: In-flight magazine fleet guide<br>Built with care — Interactive Fleet Explorer · Not an official THAI publication</div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+// FLEET DATA
+// ═══════════════════════════════════════════
+const FLEET = [
+  {
+    id:'777-300er',
+    model:'Boeing 777-300ER',
+    short:'777-300ER',
+    emoji:'✈',
+    manufacturer:'boeing',
+    bodyType:'widebody',
+    count:17,
+    color:'#6B44A8',
+    variants:[
+      {code:'77B', seats:348, first:0, business:42, premPlus:0, prem:0, economy:306},
+      {code:'77Y', seats:303, first:8, business:40, premPlus:0, prem:0, economy:255},
+    ],
+    specs:{
+      length:'73.9 m',
+      wingspan:'64.8 m',
+      maxRange:'13,650 km',
+      maxSpeed:'905 km/h',
+      cruiseAlt:'12,500 m',
+      engines:'2× GE90-115B',
+      thrust:'513 kN each',
+      maxTakeoffWeight:'347,450 kg',
+      fuelCapacity:'181,300 L',
+      introYear:'2004 (THAI: 2006)',
+    },
+    routes:['BKK–LHR','BKK–FRA','BKK–CDG','BKK–NRT','BKK–LAX','BKK–SYD','BKK–ICN'],
+    amenities:[
+      {icon:'🛋',name:'Royal First Suite',desc:'Private suite with sliding door, lie-flat bed 204cm, direct aisle access'},
+      {icon:'💺',name:'Royal Silk Business',desc:'Herringbone full-flat seat, 180° recline, 17" IFE screen'},
+      {icon:'🍽',name:'Thai Royal Cuisine',desc:'Thai & international meals, pre-order available on select routes'},
+      {icon:'📺',name:'THAI TG Connect IFE',desc:'100+ movies, 200+ TV shows, moving map, USB & 110V power'},
+      {icon:'🛜',name:'In-flight Wi-Fi',desc:'Panasonic eXConnect Ka-band, available on select aircraft'},
+      {icon:'🛏',name:'Turndown Service',desc:'Lie-flat with mattress topper and duvet in Royal First'},
+      {icon:'🍸',name:'Royal Orchid Lounge',desc:'Premium spirits, champagne, full bar service in Business & First'},
+      {icon:'👔',name:'Amenity Kit',desc:'THANN skincare products, Bamford in First Class'},
+    ],
+    description:'The flagship of THAI\'s long-haul fleet, the 777-300ER offers unmatched range and premium comfort. Two cabin configurations serve different market needs, with the 77Y variant featuring 8 Royal First suite seats.',
+  },
+  {
+    id:'a350-900',
+    model:'Airbus A350-900',
+    short:'A350-900',
+    emoji:'✈',
+    manufacturer:'airbus',
+    bodyType:'widebody',
+    count:23,
+    color:'#38A89D',
+    variants:[
+      {code:'359', seats:321, first:0, business:32, premPlus:0, prem:0, economy:289},
+      {code:'35B/35D', seats:334, first:0, business:33, premPlus:0, prem:0, economy:301},
+      {code:'35C', seats:339, first:0, business:30, premPlus:0, prem:0, economy:309},
+    ],
+    specs:{
+      length:'66.8 m',
+      wingspan:'64.75 m',
+      maxRange:'15,000 km',
+      maxSpeed:'903 km/h',
+      cruiseAlt:'13,100 m',
+      engines:'2× Rolls-Royce Trent XWB-84',
+      thrust:'374 kN each',
+      maxTakeoffWeight:'280,000 kg',
+      fuelCapacity:'158,000 L',
+      introYear:'2015 (THAI: 2016)',
+    },
+    routes:['BKK–LHR','BKK–MUC','BKK–ZRH','BKK–NRT','BKK–PVG','BKK–MEL','BKK–SYD'],
+    amenities:[
+      {icon:'💺',name:'Royal Silk Business',desc:'Thompson Vantage XL full-flat, 79" pitch, direct aisle access all seats'},
+      {icon:'🪟',name:'Largest Windows',desc:'65cm electronically dimmable windows, no shades needed'},
+      {icon:'💨',name:'Superior Air Quality',desc:'Higher cabin pressure (6,000ft equiv), 50% fresh air, lower noise levels'},
+      {icon:'📺',name:'Panasonic eX3 IFE',desc:'15.4" HD touchscreen, 300+ content choices, Bluetooth audio'},
+      {icon:'🛜',name:'Wi-Fi Connectivity',desc:'Inmarsat GX Ka-band across all A350 fleet'},
+      {icon:'🍽',name:'Premium Dining',desc:'Thai cuisine curated by Star Alliance executive chef program'},
+      {icon:'💡',name:'Mood Lighting',desc:'16 million color LED cabin mood lighting, jet-lag reduction setting'},
+      {icon:'🔋',name:'Universal Power',desc:'AC power & USB-A/C at every seat in all classes'},
+    ],
+    description:'THAI\'s most modern aircraft and largest fleet type. The A350-900 uses carbon fiber composite construction (53%), offering a quieter, more humid cabin. Three sub-variants serve different route requirements across THAI\'s network.',
+  },
+  {
+    id:'a330-300',
+    model:'Airbus A330-300',
+    short:'A330-300',
+    emoji:'✈',
+    manufacturer:'airbus',
+    bodyType:'widebody',
+    count:6,
+    color:'#C8922A',
+    variants:[
+      {code:'33C', seats:264, first:0, business:0, premPlus:31, prem:48, economy:185},
+      {code:'33R', seats:294, first:0, business:31, premPlus:0, prem:0, economy:263},
+    ],
+    specs:{
+      length:'63.6 m',
+      wingspan:'60.3 m',
+      maxRange:'11,750 km',
+      maxSpeed:'871 km/h',
+      cruiseAlt:'12,131 m',
+      engines:'2× GE CF6-80E1 / RR Trent 700',
+      thrust:'300 kN each',
+      maxTakeoffWeight:'233,000 kg',
+      fuelCapacity:'97,530 L',
+      introYear:'1994 (THAI: 1996)',
+    },
+    routes:['BKK–KIX','BKK–HKG','BKK–SIN','BKK–KUL','BKK–DEL','BKK–BOM','BKK–DPS'],
+    amenities:[
+      {icon:'💺',name:'Royal Silk Business',desc:'Full-flat seat on 33R variant, 180° recline, 77" pitch'},
+      {icon:'🌟',name:'Premium Economy Plus',desc:'33C only — 31 seats with extra legroom, 38" pitch, dedicated service'},
+      {icon:'🎭',name:'Premium Economy',desc:'33C only — 48 seats, enhanced meals, priority boarding'},
+      {icon:'📺',name:'Panasonic eX2 IFE',desc:'10.6" personal screen, noise-cancelling headphones in Business'},
+      {icon:'🍽',name:'Thai Cuisine',desc:'Authentic Royal Thai cuisine, specially curated for medium-haul'},
+      {icon:'🛋',name:'Lie-flat Option',desc:'Business class on 33R converts to full-flat 180° bed'},
+    ],
+    description:'The A330-300 serves THAI\'s medium-to-long-haul routes across Asia and select European destinations. Notably, the 33C variant uniquely offers Premium Economy Plus and Premium Economy cabins — the only THAI aircraft to feature these distinct intermediate classes.',
+  },
+  {
+    id:'787-9',
+    model:'Boeing 787-9',
+    short:'787-9',
+    emoji:'✈',
+    manufacturer:'boeing',
+    bodyType:'widebody',
+    count:4,
+    color:'#2D6A8F',
+    variants:[
+      {code:'789', seats:298, first:0, business:30, premPlus:0, prem:0, economy:268},
+      {code:'78W', seats:292, first:0, business:30, premPlus:0, prem:0, economy:262},
+    ],
+    specs:{
+      length:'62.8 m',
+      wingspan:'60.1 m',
+      maxRange:'14,140 km',
+      maxSpeed:'903 km/h',
+      cruiseAlt:'13,100 m',
+      engines:'2× GE GEnx-1B / RR Trent 1000',
+      thrust:'339 kN each',
+      maxTakeoffWeight:'254,011 kg',
+      fuelCapacity:'126,920 L',
+      introYear:'2014 (THAI: 2014)',
+    },
+    routes:['BKK–MEL','BKK–SYD','BKK–NRT','BKK–ICN','BKK–HND','BKK–ORD'],
+    amenities:[
+      {icon:'💺',name:'Royal Silk Business',desc:'30 full-flat beds, direct aisle access, 23" IFE screen'},
+      {icon:'🪟',name:'Dimmable Windows',desc:'Electrochromic windows — 5 stages of dimming, 65% larger than 767'},
+      {icon:'💨',name:'Healthier Cabin',desc:'Cabin altitude 6,000ft equivalent, 20% more humidity, quieter engines'},
+      {icon:'📺',name:'Panasonic eX3',desc:'15.4" HD touchscreen in Business, 11.6" in Economy'},
+      {icon:'🛜',name:'Ku-band Wi-Fi',desc:'Available throughout flight on select 787-9 aircraft'},
+      {icon:'💡',name:'LED Mood Lighting',desc:'Full-spectrum LED simulates sunrise/sunset to reduce jet lag'},
+    ],
+    description:'The 787-9 Dreamliner is THAI\'s most passenger-friendly long-haul aircraft, leveraging composite materials (50%) for lighter weight and better fuel efficiency. The cabin environment sets a benchmark for passenger wellbeing on long routes.',
+  },
+  {
+    id:'777-200er',
+    model:'Boeing 777-200ER',
+    short:'777-200ER',
+    emoji:'✈',
+    manufacturer:'boeing',
+    bodyType:'widebody',
+    count:1,
+    color:'#A8174A',
+    variants:[
+      {code:'77E', seats:292, first:0, business:30, premPlus:0, prem:0, economy:262},
+    ],
+    specs:{
+      length:'63.7 m',
+      wingspan:'60.9 m',
+      maxRange:'13,080 km',
+      maxSpeed:'905 km/h',
+      cruiseAlt:'13,100 m',
+      engines:'2× GE90-94B',
+      thrust:'417 kN each',
+      maxTakeoffWeight:'297,550 kg',
+      fuelCapacity:'171,160 L',
+      introYear:'1997 (THAI: 1997)',
+    },
+    routes:['BKK–DXB','BKK–AUH','BKK–KWI','BKK–DOH'],
+    amenities:[
+      {icon:'💺',name:'Royal Silk Business',desc:'Full-flat beds, 180° recline, 17" IFE screen, Bose headphones'},
+      {icon:'📺',name:'IFE System',desc:'Panasonic eFX system, 100+ movie titles, USB & AC power'},
+      {icon:'🍽',name:'Thai & International',desc:'Full meal service in all classes, special meal pre-order'},
+      {icon:'🛋',name:'Economy Class',desc:'31" pitch, adjustable headrest, 9" personal screen'},
+    ],
+    description:'THAI\'s last remaining 777-200ER, retained for select routes. This veteran aircraft pioneered THAI\'s long-haul expansion and continues service pending further fleet modernization with newer widebody types.',
+  },
+  {
+    id:'787-8',
+    model:'Boeing 787-8',
+    short:'787-8',
+    emoji:'✈',
+    manufacturer:'boeing',
+    bodyType:'widebody',
+    count:6,
+    color:'#4A7C59',
+    variants:[
+      {code:'788', seats:256, first:0, business:22, premPlus:0, prem:0, economy:234},
+    ],
+    specs:{
+      length:'56.7 m',
+      wingspan:'60.1 m',
+      maxRange:'13,621 km',
+      maxSpeed:'903 km/h',
+      cruiseAlt:'13,100 m',
+      engines:'2× GE GEnx-1B / RR Trent 1000',
+      thrust:'282 kN each',
+      maxTakeoffWeight:'227,930 kg',
+      fuelCapacity:'126,920 L',
+      introYear:'2011 (THAI: 2012)',
+    },
+    routes:['BKK–PVG','BKK–PEK','BKK–DEL','BKK–BOM','BKK–KHI','BKK–SIN'],
+    amenities:[
+      {icon:'💺',name:'Royal Silk Business',desc:'22 full-flat beds in 1-2-1 layout, direct aisle access'},
+      {icon:'🪟',name:'Dreamliner Windows',desc:'Electrochromic dimmable windows, 30% larger than comparable aircraft'},
+      {icon:'💨',name:'Dreamliner Comfort',desc:'Lower effective cabin altitude, more moisture, less noise'},
+      {icon:'📺',name:'Panasonic eX2',desc:'15.4" screen Business, 10.6" Economy, Bluetooth audio pairing'},
+      {icon:'🍽',name:'Full Meal Service',desc:'Thai and international cuisine, dessert trolley'},
+    ],
+    description:'The smaller 787-8 Dreamliner serves THAI\'s medium-to-long-haul routes across Asia and South Asia. With only 22 Business Class seats in a comfortable 1-2-1 layout, the 787-8 offers excellent Business Class privacy.',
+  },
+  {
+    id:'a321neo',
+    model:'Airbus A321neo',
+    short:'A321neo',
+    emoji:'✈',
+    manufacturer:'airbus',
+    bodyType:'narrowbody',
+    count:2,
+    color:'#7A5EA8',
+    variants:[
+      {code:'32W', seats:175, first:0, business:16, premPlus:0, prem:0, economy:159},
+    ],
+    specs:{
+      length:'44.51 m',
+      wingspan:'35.8 m',
+      maxRange:'7,400 km',
+      maxSpeed:'833 km/h',
+      cruiseAlt:'12,100 m',
+      engines:'2× CFM LEAP-1A / PW1100G',
+      thrust:'120 kN each',
+      maxTakeoffWeight:'97,000 kg',
+      fuelCapacity:'32,940 L',
+      introYear:'2018 (THAI: 2022)',
+    },
+    routes:['BKK–KMG','BKK–CTU','BKK–XIY','BKK–DAD','BKK–SGN','BKK–HAN'],
+    amenities:[
+      {icon:'💺',name:'Royal Silk Business',desc:'16 recliner seats in 2-2 layout, 45" pitch, full meal service'},
+      {icon:'💨',name:'LEAP Engines',desc:'20% fuel savings vs ceo, quieter cabin, cleaner emissions'},
+      {icon:'📺',name:'IFE on Demand',desc:'Seatback screens in Business, USB power all seats'},
+      {icon:'🍽',name:'Meal Service',desc:'Hot meal in Business, snack/buy-on-board in Economy'},
+      {icon:'🛄',name:'Enhanced Bins',desc:'Space-Flex v2 cabin, larger overhead bins vs A321ceo'},
+    ],
+    description:'THAI\'s newest and most fuel-efficient aircraft type. The A321neo features CFM LEAP or Pratt & Whitney GTF engines delivering 20%+ fuel savings. Primarily deployed on short-to-medium haul routes within Asia.',
+  },
+  {
+    id:'a320-200',
+    model:'Airbus A320-200',
+    short:'A320-200',
+    emoji:'✈',
+    manufacturer:'airbus',
+    bodyType:'narrowbody',
+    count:20,
+    color:'#D4813A',
+    variants:[
+      {code:'32X', seats:156, first:0, business:12, premPlus:0, prem:0, economy:144},
+    ],
+    specs:{
+      length:'37.57 m',
+      wingspan:'34.1 m / 35.8 m (sharklets)',
+      maxRange:'6,150 km',
+      maxSpeed:'833 km/h',
+      cruiseAlt:'12,100 m',
+      engines:'2× CFM56-5B / IAE V2527',
+      thrust:'120 kN each',
+      maxTakeoffWeight:'78,000 kg',
+      fuelCapacity:'26,730 L',
+      introYear:'1988 (THAI: 1989)',
+    },
+    routes:['BKK–CNX','BKK–KBV','BKK–USM','BKK–HKT','BKK–SGN','BKK–RGN','BKK–PNH'],
+    amenities:[
+      {icon:'💺',name:'Royal Silk Business',desc:'12 seats in 2-2, enhanced legroom 38" pitch, full meal service'},
+      {icon:'🍽',name:'Meal Service',desc:'Hot Thai meal in Business, snack selection in Economy'},
+      {icon:'📺',name:'Seatback IFE',desc:'Available on newer A320 frames, USB power charging'},
+      {icon:'🎒',name:'Short-haul Comfort',desc:'Optimized for 1-4hr routes, large overhead storage'},
+      {icon:'🌿',name:'Sharklet Option',desc:'Some frames fitted with wingtip sharklets for 3-4% fuel saving'},
+    ],
+    description:'The workhorse of THAI\'s domestic and regional operations. Twenty A320-200s handle high-frequency routes within Thailand and short-haul Asian markets. The backbone of THAI\'s connectivity to resort and regional destinations.',
+  },
+];
+
+// Color defaults for Chart.js
+Chart.defaults.font.family = "'JetBrains Mono', monospace";
+Chart.defaults.font.size = 10;
+Chart.defaults.color = '#4A3558';
+
+const PALETTE = FLEET.map(f=>f.color);
+const tooltipDef = {
+  backgroundColor:'#2D1F3D',
+  borderColor:'rgba(200,146,42,0.4)',
+  borderWidth:1,
+  titleColor:'#FDF9F3',
+  bodyColor:'#C8A0D8',
+  padding:10,
+  cornerRadius:6,
+};
+
+// ═══ RENDER CARDS ═══
+function renderCards(filter='all'){
+  const grid = document.getElementById('aircraft-grid');
+  const filtered = filter==='all' ? FLEET
+    : filter==='boeing' ? FLEET.filter(f=>f.manufacturer==='boeing')
+    : filter==='airbus' ? FLEET.filter(f=>f.manufacturer==='airbus')
+    : filter==='widebody' ? FLEET.filter(f=>f.bodyType==='widebody')
+    : FLEET.filter(f=>f.bodyType==='narrowbody');
+
+  grid.innerHTML = filtered.map(ac=>{
+    // Aggregate seat classes across variants
+    const agg = ac.variants.reduce((a,v)=>({
+      first: Math.max(a.first, v.first||0),
+      business: Math.max(a.business, v.business||0),
+      premPlus: Math.max(a.premPlus, v.premPlus||0),
+      prem: Math.max(a.prem, v.prem||0),
+      economy: Math.max(a.economy, v.economy||0),
+    }), {first:0,business:0,premPlus:0,prem:0,economy:0});
+
+    const maxSeats = Math.max(...ac.variants.map(v=>v.seats));
+    const minSeats = Math.min(...ac.variants.map(v=>v.seats));
+    const seatRange = minSeats===maxSeats ? `${maxSeats}` : `${minSeats}–${maxSeats}`;
+
+    const seatClasses = [
+      {label:'Royal First', val:agg.first, color:'#C8922A'},
+      {label:'Royal Silk', val:agg.business, color:'#4B2882'},
+      {label:'Prem Plus', val:agg.premPlus, color:'#A8174A'},
+      {label:'Premium', val:agg.prem, color:'#2D6A8F'},
+      {label:'Economy', val:agg.economy, color:'#7A5EA8'},
+    ].filter(c=>c.val>0);
+
+    return `
+    <div class="aircraft-card" data-type="${ac.manufacturer}" data-body="${ac.bodyType}" onclick="openModal('${ac.id}')">
+      <div class="card-banner" style="background:linear-gradient(90deg,${ac.color},${ac.color}88)"></div>
+      <div class="card-top">
+        <div>
+          <div class="card-aircraft-viz" style="color:${ac.color}">✈</div>
+          <div style="font-size:11px;color:var(--text-light);margin-top:4px;font-family:'JetBrains Mono',monospace">${ac.variants.map(v=>v.code).join(' · ')}</div>
+        </div>
+        <div class="card-name-block">
+          <div class="card-model">${ac.short}</div>
+          <div class="card-variant">${ac.manufacturer.toUpperCase()} · ${ac.bodyType}</div>
+          <div class="card-fleet-badge">${ac.count} in fleet</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-seats">
+        ${seatClasses.map(c=>`
+          <div class="seat-class">
+            <div class="seat-count" style="color:${c.color}">${c.val}</div>
+            <div class="seat-label">${c.label.split(' ').join('<br>')}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-bottom">
+        <div class="card-total-seats">Seats: <strong style="color:${ac.color}">${seatRange}</strong></div>
+        <button class="card-explore-btn" style="border-color:${ac.color};color:${ac.color}">Explore →</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ FILTER ═══
+window.filterFleet = function(filter, btn){
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(filter);
+};
+
+// ═══ MODAL ═══
+window.openModal = function(id){
+  const ac = FLEET.find(f=>f.id===id);
+  if(!ac) return;
+
+  const v = ac.variants[0];
+  const totalFleetSeats = ac.variants.reduce((s,vv)=>s+vv.seats,0);
+
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-header">
+      <div class="modal-plane-art" style="color:${ac.color}">✈</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-tag">✦ ${ac.manufacturer.toUpperCase()} · ${ac.bodyType.toUpperCase()}</div>
+      <div class="modal-title">${ac.model}</div>
+      <div class="modal-subtitle">${ac.variants.map(v=>v.code).join(' · ')} · ${ac.count} aircraft in THAI fleet</div>
+      <div class="modal-kpis">
+        <div class="mkpi"><div class="mkpi-val">${ac.count}</div><div class="mkpi-label">In Fleet</div></div>
+        <div class="mkpi"><div class="mkpi-val">${Math.max(...ac.variants.map(v=>v.seats))}</div><div class="mkpi-label">Max Seats</div></div>
+        <div class="mkpi"><div class="mkpi-val">${ac.specs.maxRange}</div><div class="mkpi-label">Max Range</div></div>
+        <div class="mkpi"><div class="mkpi-val">${ac.specs.engines.split('×')[0].trim()}× eng</div><div class="mkpi-label">Engines</div></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="mtab-row">
+        <div class="mtab active" onclick="switchMTab(this,'tab-overview','${id}')">Overview</div>
+        <div class="mtab" onclick="switchMTab(this,'tab-seats','${id}')">Seat Map</div>
+        <div class="mtab" onclick="switchMTab(this,'tab-specs','${id}')">Specs</div>
+        <div class="mtab" onclick="switchMTab(this,'tab-amenities','${id}')">Amenities</div>
+        <div class="mtab" onclick="switchMTab(this,'tab-routes','${id}')">Routes</div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <div class="mtab-content active" id="tab-overview">
+        <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:24px">${ac.description}</p>
+        <h4 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--thai-gold);font-family:'JetBrains Mono',monospace;margin-bottom:14px">CABIN VARIANTS</h4>
+        ${ac.variants.map(vv=>`
+          <div style="background:white;border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:${ac.color}">${vv.code}</span>
+                <span style="font-size:12px;color:var(--text-light);margin-left:10px">· ${vv.seats} total seats</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${vv.first?`<div style="background:rgba(200,146,42,0.1);border:1px solid rgba(200,146,42,0.3);border-radius:4px;padding:8px 14px;text-align:center"><div style="font-size:20px;font-weight:600;color:#C8922A;font-family:'Cormorant Garamond',serif">${vv.first}</div><div style="font-size:9px;color:var(--text-light);letter-spacing:1px;text-transform:uppercase">Royal First</div></div>`:''}
+              ${vv.business?`<div style="background:rgba(75,40,130,0.1);border:1px solid rgba(75,40,130,0.3);border-radius:4px;padding:8px 14px;text-align:center"><div style="font-size:20px;font-weight:600;color:#4B2882;font-family:'Cormorant Garamond',serif">${vv.business}</div><div style="font-size:9px;color:var(--text-light);letter-spacing:1px;text-transform:uppercase">Royal Silk</div></div>`:''}
+              ${vv.premPlus?`<div style="background:rgba(168,23,74,0.1);border:1px solid rgba(168,23,74,0.3);border-radius:4px;padding:8px 14px;text-align:center"><div style="font-size:20px;font-weight:600;color:#A8174A;font-family:'Cormorant Garamond',serif">${vv.premPlus}</div><div style="font-size:9px;color:var(--text-light);letter-spacing:1px;text-transform:uppercase">Prem Plus</div></div>`:''}
+              ${vv.prem?`<div style="background:rgba(45,106,143,0.1);border:1px solid rgba(45,106,143,0.3);border-radius:4px;padding:8px 14px;text-align:center"><div style="font-size:20px;font-weight:600;color:#2D6A8F;font-family:'Cormorant Garamond',serif">${vv.prem}</div><div style="font-size:9px;color:var(--text-light);letter-spacing:1px;text-transform:uppercase">Premium</div></div>`:''}
+              ${vv.economy?`<div style="background:rgba(122,94,168,0.1);border:1px solid rgba(122,94,168,0.3);border-radius:4px;padding:8px 14px;text-align:center"><div style="font-size:20px;font-weight:600;color:#7A5EA8;font-family:'Cormorant Garamond',serif">${vv.economy}</div><div style="font-size:9px;color:var(--text-light);letter-spacing:1px;text-transform:uppercase">Economy</div></div>`:''}
+            </div>
+          </div>`).join('')}
+      </div>
+
+      <!-- SEAT MAP -->
+      <div class="mtab-content" id="tab-seats">
+        ${buildSeatMap(ac)}
+      </div>
+
+      <!-- SPECS -->
+      <div class="mtab-content" id="tab-specs">
+        <div class="specs-grid">
+          <div class="spec-block">
+            <div class="spec-block-title">✦ Dimensions</div>
+            <div class="spec-row"><span class="spec-key">Length</span><span class="spec-val">${ac.specs.length}</span></div>
+            <div class="spec-row"><span class="spec-key">Wingspan</span><span class="spec-val">${ac.specs.wingspan}</span></div>
+            <div class="spec-row"><span class="spec-key">Cruise Alt.</span><span class="spec-val">${ac.specs.cruiseAlt}</span></div>
+          </div>
+          <div class="spec-block">
+            <div class="spec-block-title">✦ Performance</div>
+            <div class="spec-row"><span class="spec-key">Max Range</span><span class="spec-val">${ac.specs.maxRange}</span></div>
+            <div class="spec-row"><span class="spec-key">Max Speed</span><span class="spec-val">${ac.specs.maxSpeed}</span></div>
+            <div class="spec-row"><span class="spec-key">Max TOW</span><span class="spec-val">${ac.specs.maxTakeoffWeight}</span></div>
+          </div>
+          <div class="spec-block">
+            <div class="spec-block-title">✦ Propulsion</div>
+            <div class="spec-row"><span class="spec-key">Engines</span><span class="spec-val">${ac.specs.engines}</span></div>
+            <div class="spec-row"><span class="spec-key">Thrust</span><span class="spec-val">${ac.specs.thrust}</span></div>
+            <div class="spec-row"><span class="spec-key">Fuel Cap.</span><span class="spec-val">${ac.specs.fuelCapacity}</span></div>
+          </div>
+          <div class="spec-block">
+            <div class="spec-block-title">✦ Fleet & Entry</div>
+            <div class="spec-row"><span class="spec-key">THAI Count</span><span class="spec-val">${ac.count} aircraft</span></div>
+            <div class="spec-row"><span class="spec-key">Intro Year</span><span class="spec-val">${ac.specs.introYear}</span></div>
+            <div class="spec-row"><span class="spec-key">Type</span><span class="spec-val">${ac.bodyType}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AMENITIES -->
+      <div class="mtab-content" id="tab-amenities">
+        <div class="amenities-grid">
+          ${ac.amenities.map(a=>`
+            <div class="amenity-card">
+              <div class="amenity-icon" style="background:rgba(75,40,130,0.08)">${a.icon}</div>
+              <div>
+                <div class="amenity-name">${a.name}</div>
+                <div class="amenity-desc">${a.desc}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <!-- ROUTES -->
+      <div class="mtab-content" id="tab-routes">
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:18px;line-height:1.7">Typical routes operated by the <strong>${ac.model}</strong> in THAI's network. Assignments may vary by season and schedule.</p>
+        <div class="route-tags">
+          ${ac.routes.map(r=>`<div class="route-tag">${r}</div>`).join('')}
+        </div>
+        <div style="margin-top:24px;padding:18px;background:rgba(200,146,42,0.06);border:1px solid rgba(200,146,42,0.2);border-radius:8px">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--thai-gold);font-family:'JetBrains Mono',monospace;margin-bottom:6px">✦ Route Suitability</div>
+          <div style="font-size:13px;color:var(--text-mid)">Max Range: <strong style="color:var(--thai-purple)">${ac.specs.maxRange}</strong> · Ideal for routes up to this range.</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modal-overlay').classList.add('open');
+};
+
+function buildSeatMap(ac){
+  const v = ac.variants[0];
+  let html = '<div class="seatmap-container">';
+
+  html += `<div style="margin-bottom:12px;font-size:11px;color:var(--text-mid)">Visualisation based on <strong>${v.code}</strong> variant (${v.seats} seats). Schematic — not exact row positions.</div>`;
+
+  // Color legend
+  html += `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+    ${v.first?`<div style="display:flex;align-items:center;gap:5px;font-size:10px"><div style="width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,#C8922A,#E8B84B)"></div>Royal First</div>`:''}
+    ${v.business?`<div style="display:flex;align-items:center;gap:5px;font-size:10px"><div style="width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,#4B2882,#6B44A8)"></div>Royal Silk</div>`:''}
+    ${v.premPlus?`<div style="display:flex;align-items:center;gap:5px;font-size:10px"><div style="width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,#A8174A,#C83468)"></div>Prem Plus</div>`:''}
+    ${v.prem?`<div style="display:flex;align-items:center;gap:5px;font-size:10px"><div style="width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,#2D6A8F,#4A8FB5)"></div>Premium</div>`:''}
+    ${v.economy?`<div style="display:flex;align-items:center;gap:5px;font-size:10px"><div style="width:14px;height:14px;border-radius:3px;background:#E8E4F0;border:1px solid #ccc"></div>Economy</div>`:''}
+    <div style="display:flex;align-items:center;gap:5px;font-size:10px"><div style="width:14px;height:14px;border-radius:3px;background:#FFE4E4;border:1px solid #CC2244"></div>Exit Row</div>
+  </div>`;
+
+  // Determine layout
+  const isNarrow = ac.bodyType === 'narrowbody';
+  const colLayout = isNarrow ? [3,3] : [3,4]; // [left cols, right cols] for widebody 3-3-3 or 2-4-2
+
+  // Royal First (if any)
+  if(v.first){
+    const rows = Math.ceil(v.first/2);
+    html += `<div class="seatmap-cabin"><div class="cabin-header"><div class="cabin-label" style="color:#C8922A">Royal First</div><div class="cabin-count">${v.first} seats</div></div>`;
+    for(let r=1;r<=rows;r++){
+      html += `<div class="seat-row"><div class="seat-num">${r}</div><div class="seat-block">`;
+      html += `<div class="seat seat-first" title="1A">A</div><div class="seat-aisle"></div><div class="seat seat-first" title="1B">B</div>`;
+      html += `</div></div>`;
+    }
+    html += '</div>';
+  }
+
+  // Royal Silk Business
+  if(v.business){
+    const seatsPerRow = isNarrow ? 4 : 4;
+    const rows = Math.ceil(v.business/seatsPerRow);
+    const startRow = v.first ? Math.ceil(v.first/2)+1 : 1;
+    html += `<div class="seatmap-cabin"><div class="cabin-header"><div class="cabin-label" style="color:#4B2882">Royal Silk Business</div><div class="cabin-count">${v.business} seats</div></div>`;
+    for(let r=0;r<rows;r++){
+      html += `<div class="seat-row"><div class="seat-num">${startRow+r}</div><div class="seat-block">`;
+      if(isNarrow){
+        ['A','B','','C','D'].forEach(s=>s?html+=`<div class="seat seat-business">${s}</div>`:html+=`<div class="seat-aisle"></div>`);
+      } else {
+        ['A','C','','D','G','','H','K'].forEach(s=>s?html+=`<div class="seat seat-business">${s}</div>`:html+=`<div class="seat-aisle"></div>`);
+      }
+      html += `</div></div>`;
+    }
+    html += '</div>';
+  }
+
+  // Premium Economy Plus
+  if(v.premPlus){
+    const rows = Math.ceil(v.premPlus/7);
+    const startRow = 28;
+    html += `<div class="seatmap-cabin"><div class="cabin-header"><div class="cabin-label" style="color:#A8174A">Premium Economy Plus</div><div class="cabin-count">${v.premPlus} seats</div></div>`;
+    for(let r=0;r<rows;r++){
+      html += `<div class="seat-row"><div class="seat-num">${startRow+r}</div><div class="seat-block">`;
+      ['A','B','C','','D','E','F','','H','J','K'].slice(0,9).forEach(s=>s?html+=`<div class="seat seat-premplus">${s}</div>`:html+=`<div class="seat-aisle"></div>`);
+      html += `</div></div>`;
+    }
+    html += '</div>';
+  }
+
+  // Premium
+  if(v.prem){
+    const rows = Math.ceil(v.prem/7);
+    const startRow = 35;
+    html += `<div class="seatmap-cabin"><div class="cabin-header"><div class="cabin-label" style="color:#2D6A8F">Premium Economy</div><div class="cabin-count">${v.prem} seats</div></div>`;
+    for(let r=0;r<rows;r++){
+      html += `<div class="seat-row"><div class="seat-num">${startRow+r}</div><div class="seat-block">`;
+      ['A','B','C','','D','E','F','','H','J','K'].slice(0,9).forEach(s=>s?html+=`<div class="seat seat-premium">${s}</div>`:html+=`<div class="seat-aisle"></div>`);
+      html += `</div></div>`;
+    }
+    html += '</div>';
+  }
+
+  // Economy (show first 12 rows + summary)
+  if(v.economy){
+    const seatsPerRow = isNarrow ? 6 : 9;
+    const totalRows = Math.ceil(v.economy/seatsPerRow);
+    const showRows = Math.min(totalRows, 10);
+    const startRow = 40;
+    html += `<div class="seatmap-cabin"><div class="cabin-header"><div class="cabin-label" style="color:#7A5EA8">Economy Class</div><div class="cabin-count">${v.economy} seats</div></div>`;
+    for(let r=0;r<showRows;r++){
+      const rowNum = startRow+r;
+      const isExit = [45,46,55].includes(rowNum);
+      html += `<div class="seat-row"><div class="seat-num" style="${isExit?'color:#CC2244':''}">${rowNum}</div><div class="seat-block">`;
+      if(isNarrow){
+        ['A','B','C','','D','E','F'].forEach(s=>s?html+=`<div class="seat ${isExit?'seat-exit':'seat-economy'}">${s}</div>`:html+=`<div class="seat-aisle"></div>`);
+      } else {
+        ['A','B','C','','D','E','F','G','','H','J','K'].forEach(s=>s?html+=`<div class="seat ${isExit?'seat-exit':'seat-economy'}">${s}</div>`:html+=`<div class="seat-aisle"></div>`);
+      }
+      html += `</div></div>`;
+    }
+    if(totalRows>showRows){
+      html += `<div style="text-align:center;padding:10px;font-size:11px;color:var(--text-light);font-family:'JetBrains Mono',monospace">··· ${totalRows-showRows} more rows (rows ${startRow+showRows}–${startRow+totalRows-1}) ···</div>`;
+    }
+    html += '</div>';
+  }
+
+  html += '</div>';
+  return html;
+}
+
+window.switchMTab = function(btn, tabId, acId){
+  const modal = document.getElementById('modal-content');
+  modal.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));
+  modal.querySelectorAll('.mtab-content').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  modal.querySelector('#'+tabId).classList.add('active');
+};
+
+window.closeModal = function(){
+  document.getElementById('modal-overlay').classList.remove('open');
+};
+
+window.closeModalIfBg = function(e){
+  if(e.target===document.getElementById('modal-overlay')) closeModal();
+};
+
+// ═══ CHARTS ═══
+function buildCharts(){
+  const labels = FLEET.map(f=>f.short);
+  const counts = FLEET.map(f=>f.count);
+  const maxSeats = FLEET.map(f=>Math.max(...f.variants.map(v=>v.seats)));
+  const totalCap = FLEET.map(f=>f.count*Math.max(...f.variants.map(v=>v.seats)));
+
+  // Aircraft Count
+  new Chart(document.getElementById('chartCount'),{
+    type:'bar',
+    data:{labels,datasets:[{data:counts,backgroundColor:PALETTE.map(c=>c+'BB'),borderColor:PALETTE,borderWidth:1.5,borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tooltipDef,callbacks:{label:c=>`${c.raw} aircraft`}}},
+      scales:{x:{grid:{display:false},ticks:{maxRotation:30}},y:{grid:{color:'rgba(75,40,130,0.06)'}}}}
+  });
+
+  // Total Seat Capacity (count × max seats)
+  new Chart(document.getElementById('chartCapacity'),{
+    type:'bar',
+    data:{labels,datasets:[{data:totalCap,backgroundColor:PALETTE.map(c=>c+'BB'),borderColor:PALETTE,borderWidth:1.5,borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tooltipDef,callbacks:{label:c=>`${c.raw.toLocaleString()} seats total`}}},
+      scales:{x:{grid:{display:false},ticks:{maxRotation:30}},y:{grid:{color:'rgba(75,40,130,0.06)'},ticks:{callback:v=>v.toLocaleString()}}}}
+  });
+
+  // Cabin class mix (aggregate fleet-wide)
+  const totFirst = FLEET.reduce((s,f)=>s+f.count*Math.max(...f.variants.map(v=>v.first||0)),0);
+  const totBiz = FLEET.reduce((s,f)=>s+f.count*Math.max(...f.variants.map(v=>v.business||0)),0);
+  const totPP = FLEET.reduce((s,f)=>s+f.count*Math.max(...f.variants.map(v=>v.premPlus||0)),0);
+  const totP = FLEET.reduce((s,f)=>s+f.count*Math.max(...f.variants.map(v=>v.prem||0)),0);
+  const totE = FLEET.reduce((s,f)=>s+f.count*Math.max(...f.variants.map(v=>v.economy||0)),0);
+
+  new Chart(document.getElementById('chartClassMix'),{
+    type:'doughnut',
+    data:{
+      labels:['Royal First','Royal Silk','Prem Plus','Premium','Economy'],
+      datasets:[{data:[totFirst,totBiz,totPP,totP,totE],
+        backgroundColor:['#C8922ABB','#4B2882BB','#A8174ABB','#2D6A8FBB','#7A5EA8BB'],
+        borderColor:['#C8922A','#4B2882','#A8174A','#2D6A8F','#7A5EA8'],
+        borderWidth:1.5,hoverOffset:8}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{position:'bottom',labels:{padding:10,boxWidth:10,font:{size:9}}},tooltip:{...tooltipDef,callbacks:{label:c=>`${c.label}: ${c.raw.toLocaleString()} seats`}}}}
+  });
+
+  // Breakdown stacked
+  new Chart(document.getElementById('chartBreakdown'),{
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        {label:'Royal First',data:FLEET.map(f=>Math.max(...f.variants.map(v=>v.first||0))),backgroundColor:'#C8922A88',borderColor:'#C8922A',borderWidth:1,borderRadius:2},
+        {label:'Royal Silk',data:FLEET.map(f=>Math.max(...f.variants.map(v=>v.business||0))),backgroundColor:'#4B288288',borderColor:'#4B2882',borderWidth:1,borderRadius:2},
+        {label:'Prem Plus',data:FLEET.map(f=>Math.max(...f.variants.map(v=>v.premPlus||0))),backgroundColor:'#A8174A88',borderColor:'#A8174A',borderWidth:1,borderRadius:2},
+        {label:'Premium',data:FLEET.map(f=>Math.max(...f.variants.map(v=>v.prem||0))),backgroundColor:'#2D6A8F88',borderColor:'#2D6A8F',borderWidth:1,borderRadius:2},
+        {label:'Economy',data:FLEET.map(f=>Math.max(...f.variants.map(v=>v.economy||0))),backgroundColor:'#7A5EA888',borderColor:'#7A5EA8',borderWidth:1,borderRadius:2},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:10}},tooltip:{...tooltipDef}},
+      scales:{x:{stacked:true,grid:{display:false},ticks:{maxRotation:25}},y:{stacked:true,grid:{color:'rgba(75,40,130,0.06)'}}}}
+  });
+
+  // Manufacturer split
+  const boeingCount = FLEET.filter(f=>f.manufacturer==='boeing').reduce((s,f)=>s+f.count,0);
+  const airbusCount = FLEET.filter(f=>f.manufacturer==='airbus').reduce((s,f)=>s+f.count,0);
+  new Chart(document.getElementById('chartMfg'),{
+    type:'doughnut',
+    data:{labels:['Boeing','Airbus'],datasets:[{data:[boeingCount,airbusCount],
+      backgroundColor:['#4B2882BB','#C8922ABB'],borderColor:['#4B2882','#C8922A'],borderWidth:2,hoverOffset:8}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+      plugins:{legend:{position:'bottom',labels:{padding:14,boxWidth:12}},tooltip:{...tooltipDef,callbacks:{label:c=>`${c.label}: ${c.raw} aircraft`}}}}
+  });
+}
+
+// ═══ COMPARISON TABLE ═══
+function buildCompTable(){
+  const table = document.getElementById('comp-table');
+  const maxSeats = Math.max(...FLEET.map(f=>Math.max(...f.variants.map(v=>v.seats))));
+
+  table.innerHTML = `<thead><tr>
+    <th>Aircraft</th><th>Type</th><th>Count</th><th>Variant</th>
+    <th>Total Seats</th><th>Royal First</th><th>Royal Silk</th>
+    <th>Prem Plus</th><th>Premium</th><th>Economy</th>
+    <th>Range</th><th>Capacity Bar</th>
+  </tr></thead><tbody>${
+  FLEET.flatMap(ac=>ac.variants.map((v,vi)=>{
+    const bar = Math.round(v.seats/maxSeats*100);
+    return `<tr>
+      <td style="font-weight:600;color:${ac.color}">${vi===0?ac.model:''}</td>
+      <td>${vi===0?`<span class="type-badge ${ac.manufacturer}">${ac.manufacturer}</span>`:''}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-weight:600;color:${ac.color}">${vi===0?ac.count:''}</td>
+      <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:${ac.color}">${v.code}</span></td>
+      <td style="font-family:'JetBrains Mono',monospace;font-weight:600">${v.seats}</td>
+      <td style="color:#C8922A;font-family:'JetBrains Mono',monospace">${v.first||'—'}</td>
+      <td style="color:#4B2882;font-family:'JetBrains Mono',monospace">${v.business||'—'}</td>
+      <td style="color:#A8174A;font-family:'JetBrains Mono',monospace">${v.premPlus||'—'}</td>
+      <td style="color:#2D6A8F;font-family:'JetBrains Mono',monospace">${v.prem||'—'}</td>
+      <td style="color:#7A5EA8;font-family:'JetBrains Mono',monospace">${v.economy||'—'}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-light)">${ac.specs.maxRange}</td>
+      <td style="min-width:120px">
+        <div class="bar-inline">
+          <div class="bar-bg"><div class="bar-fill" style="width:${bar}%;background:linear-gradient(90deg,${ac.color},${ac.color}88)"></div></div>
+          <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text-light);min-width:28px">${v.seats}</span>
+        </div>
+      </td>
+    </tr>`;
+  })).join('')}</tbody>`;
+}
+
+// ═══ SCROLL ═══
+window.scrollToSection = function(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+};
+
+// ═══ INIT ═══
+renderCards('all');
+buildCharts();
+buildCompTable();
+
+// Live date
+document.addEventListener('DOMContentLoaded',()=>{});
+</script>
+</body>
+</html>
